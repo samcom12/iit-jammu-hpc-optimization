@@ -1,0 +1,47 @@
+# OpenFOAM runtime / processor directories
+01_openfoam_lab/runs/
+01_openfoam_lab/case_baseline/processor*/
+01_openfoam_lab/case_baseline/constant/polyMesh/
+01_openfoam_lab/case_baseline/log.*
+*.OpenFOAM
+
+# GROMACS runtime artifacts
+02_gromacs_lab/runs/
+02_gromacs_lab/runs_gpu/
+slurm_*.out
+slurm_*.err
+02_gromacs_lab/inputs/*.tpr
+02_gromacs_lab/inputs/*.gro
+02_gromacs_lab/inputs/*.top
+02_gromacs_lab/inputs/*.itp
+02_gromacs_lab/inputs/*.tar.gz
+02_gromacs_lab/inputs/*.zip
+02_gromacs_lab/inputs/bench*/*
+!02_gromacs_lab/inputs/benchmark.mdp
+*.trr
+*.xtc
+*.edr
+*.cpt
+*.tng
+mdout.mdp
+\#*\#
+
+# Profiler outputs (unless explicitly placed in reference_results/)
+vtune_*/
+advisor_*/
+*.nsys-rep
+*.sqlite
+*.ncu-rep
+
+# Generated plots / CSV summaries (keep reference_results/ tracked)
+*.png
+*.csv
+!reference_results/**/*.png
+!reference_results/**/*.csv
+
+# Python / OS / Editor
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+*.swp

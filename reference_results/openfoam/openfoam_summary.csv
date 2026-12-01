@@ -1,0 +1,5 @@
+label,nprocs,iterations,exec_time_s,clock_time_s,avg_step_s,speedup,ipc,llc_miss_pct,completed,log_path
+01_simple_unpinned,48,300,7.5800,8.0000,0.024816,1.0000,,,True,reference_results/openfoam/01_simple_unpinned.log
+02_scotch_unpinned,48,300,8.3500,9.0000,0.027358,0.9078,,,True,reference_results/openfoam/02_scotch_unpinned.log
+03_scotch_pinned_48c,48,300,7.9900,8.0000,0.026321,0.9487,,,True,reference_results/openfoam/03_scotch_pinned_48c.log
+04_scotch_pinned_24c_50pct,24,300,10.6600,10.0000,0.035217,0.7111,,,True,reference_results/openfoam/04_scotch_pinned_24c_50pct.log

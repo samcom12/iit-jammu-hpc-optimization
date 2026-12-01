@@ -1,0 +1,8 @@
+label,version,simd,mpi_ranks,omp_threads,gpus_selected,ns_per_day,hour_per_ns,core_time_s,wall_time_s,speedup,neighbor_search_pct,force_pct,wait_comm_pct,pme_mesh_pct,update_constraints_pct,log_path
+01_48mpi_1omp,2026.1-spack,AVX_512,48,1,0,79.9460,0.3000,518.814,10.809,1.0000,3.80,48.70,12.70,28.30,1.60,reference_results/gromacs/01_48mpi_1omp.log
+02_6mpi_8omp,2026.1-spack,AVX_512,6,8,0,64.7980,0.3700,640.127,13.336,0.8105,3.30,40.10,2.90,44.60,2.10,reference_results/gromacs/02_6mpi_8omp.log
+03_1mpi_48omp,2026.1-spack,AVX_512,1,48,0,72.9230,0.3290,568.795,11.850,0.9122,4.20,46.60,0.00,38.10,3.30,reference_results/gromacs/03_1mpi_48omp.log
+04_6mpi_8omp_dlb,2026.1-spack,AVX_512,6,8,0,66.5960,0.3600,622.847,12.976,0.8330,3.40,41.00,3.00,43.20,2.10,reference_results/gromacs/04_6mpi_8omp_dlb.log
+05_6mpi_8omp_npme1,2026.1-spack,AVX_512,6,8,0,50.9100,0.4710,814.727,16.975,0.6368,2.50,31.90,40.10,14.20,1.70,reference_results/gromacs/05_6mpi_8omp_npme1.log
+06_gpu_nb_only_sample,2026.1-spack,AVX_512,1,8,1,81.0000,0.2960,25.550,3.200,1.0132,2.80,10.00,18.10,47.50,15.00,reference_results/gromacs/06_gpu_nb_only_sample.log
+07_gpu_resident_sample,2026.1-spack,AVX_512,1,8,1,175.1350,0.1370,11.820,1.480,2.1907,2.70,4.10,62.20,8.10,6.10,reference_results/gromacs/07_gpu_resident_sample.log

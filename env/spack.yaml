@@ -1,0 +1,25 @@
+# Reproducible Spack Environment for IIT Jammu HPC Optimization Workshop
+# Mirrors the pre-installed stack under /home/apps/spack (linux-rocky9-cascadelake)
+# Usage:
+#   source /home/apps/spack/share/spack/setup-env.sh
+#   spack env activate -d env/
+#   spack concretize && spack install
+
+spack:
+  specs:
+    - openmpi@5.0.10 schedulers=slurm
+    - openfoam@2512 +scotch precision=dp
+    - gromacs@2026.1 ~cuda +mpi +openmp +hwloc
+    # Uncomment on GPU nodes (e.g., A100 cuda_arch=80):
+    # - gromacs@2026.1 +cuda +mpi +openmp +hwloc cuda_arch=80
+    # - cuda@13.3.0
+    - intel-oneapi-vtune@2026.2.0
+    - intel-oneapi-advisor@2026.0.0
+    - python@3.14.5
+    - py-numpy@1.26.4
+    # Optional plotting packages (parsers work with Python stdlib if omitted):
+    # - py-matplotlib
+    # - py-pandas
+  view: true
+  concretizer:
+    unify: when_possible

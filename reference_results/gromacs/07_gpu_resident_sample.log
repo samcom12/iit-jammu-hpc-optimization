@@ -1,0 +1,28 @@
+GROMACS version:     2026.1-spack
+SIMD instructions:   AVX_512
+1 GPU selected for this run.
+
+      R E A L   C Y C L E   A N D   T I M E   A C C O U N T I N G
+
+On 1 MPI rank, using 8 OpenMP threads
+
+ Activity:              Num   Num      Call    Wall time         Giga-Cycles
+                        Ranks Threads  Count      (s)         total sum    %
+--------------------------------------------------------------------------------
+ Neighbor search           1    8         76       0.040          0.154   2.7
+ Launch GPU ops.           1    8       1501       0.210          0.806  14.2
+ Force                     1    8       1501       0.060          0.230   4.1
+ Wait GPU NB local         1    8       1501       0.920          3.533  62.2
+ PME mesh                  1    8       1501       0.120          0.461   8.1
+ Update                    1    8       1501       0.050          0.192   3.4
+ Constraints               1    8       1501       0.040          0.154   2.7
+ Rest                                              0.040          0.154   2.7
+--------------------------------------------------------------------------------
+ Total                                             1.480          5.683 100.0
+--------------------------------------------------------------------------------
+
+               Core t (s)   Wall t (s)        (%)
+       Time:       11.820        1.480      798.6
+                 (ns/day)    (hour/ns)    (ms/step)  (Matom*steps/s)
+Performance:      175.135        0.137        0.493          200.676
+Finished mdrun on rank 0
