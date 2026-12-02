@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="400" style="background:#ffffff;font-family:sans-serif">
+<text x="450" y="26" text-anchor="middle" font-size="16" font-weight="bold" fill="#1a202c">GROMACS Throughput &amp; Wallcycle Breakdown</text>
+<text x="245.0" y="45" text-anchor="middle" font-size="12" fill="#2d3748">Throughput (ns/day, higher is better)</text>
+<text x="685.0" y="45" text-anchor="middle" font-size="12" fill="#2d3748">Wallcycle Share (%): Force / PME / Wait+Comm / Other</text>
+<line x1="60" y1="55" x2="60" y2="315" stroke="#cbd5e0"/><line x1="60" y1="315" x2="430" y2="315" stroke="#4a5568"/>
+<rect x="83.4" y="300.1" width="76.5" height="14.9" fill="#2b6cb0" rx="3"/><text x="121.7" y="295.1" text-anchor="middle" font-size="10" fill="#1a202c">21.5</text><text x="121.7" y="330" text-anchor="end" transform="rotate(-20 121.7,330)" font-size="10" fill="#4a5568">06_a100_cpu_only_8</text>
+<rect x="206.8" y="273.3" width="76.5" height="41.7" fill="#2b6cb0" rx="3"/><text x="245.0" y="268.3" text-anchor="middle" font-size="10" fill="#1a202c">60.1</text><text x="245.0" y="330" text-anchor="end" transform="rotate(-20 245.0,330)" font-size="10" fill="#4a5568">07_a100_gpu_nb_onl</text>
+<rect x="330.1" y="81.0" width="76.5" height="234.0" fill="#2b6cb0" rx="3"/><text x="368.3" y="76.0" text-anchor="middle" font-size="10" fill="#1a202c">337.2</text><text x="368.3" y="330" text-anchor="end" transform="rotate(-20 368.3,330)" font-size="10" fill="#4a5568">08_a100_gpu_reside</text>
+<line x1="500" y1="55" x2="500" y2="315" stroke="#cbd5e0"/><line x1="500" y1="315" x2="870" y2="315" stroke="#4a5568"/>
+<rect x="523.4" y="174.6" width="76.5" height="140.4" fill="#3182ce"/>
+<rect x="523.4" y="98.3" width="76.5" height="76.3" fill="#38a169"/>
+<rect x="523.4" y="75.8" width="76.5" height="22.5" fill="#a0aec0"/>
+<text x="561.7" y="330" text-anchor="end" transform="rotate(-20 561.7,330)" font-size="10" fill="#4a5568">06_a100_cpu_only_8</text>
+<rect x="646.8" y="104.7" width="76.5" height="210.3" fill="#3182ce"/>
+<rect x="646.8" y="-103.6" width="76.5" height="208.3" fill="#38a169"/>
+<rect x="646.8" y="-134.5" width="76.5" height="30.9" fill="#e53e3e"/>
+<text x="685.0" y="330" text-anchor="end" transform="rotate(-20 685.0,330)" font-size="10" fill="#4a5568">07_a100_gpu_nb_onl</text>
+<rect x="770.1" y="289.9" width="76.5" height="24.9" fill="#38a169"/>
+<rect x="770.1" y="71.3" width="76.5" height="218.6" fill="#e53e3e"/>
+<text x="808.3" y="330" text-anchor="end" transform="rotate(-20 808.3,330)" font-size="10" fill="#4a5568">08_a100_gpu_reside</text>
+<rect x="500" y="380" width="10" height="10" fill="#3182ce"/><text x="514" y="389" font-size="10" fill="#2d3748">Force</text>
+<rect x="582" y="380" width="10" height="10" fill="#38a169"/><text x="596" y="389" font-size="10" fill="#2d3748">PME</text>
+<rect x="664" y="380" width="10" height="10" fill="#e53e3e"/><text x="678" y="389" font-size="10" fill="#2d3748">Wait/Comm</text>
+<rect x="746" y="380" width="10" height="10" fill="#a0aec0"/><text x="760" y="389" font-size="10" fill="#2d3748">Other</text>
+</svg>

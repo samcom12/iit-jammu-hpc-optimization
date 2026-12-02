@@ -48,6 +48,7 @@ WAIT_KEYS = (
     "Wait GPU NB nonloc.",
     "Wait GPU NB local",
 )
+PME_KEYS = ("PME mesh", "PME GPU mesh")
 
 
 @dataclass
@@ -204,7 +205,7 @@ def print_summary(runs: Sequence[GROMACSRun]) -> None:
         wall_s = f"{r.wall_time_s:.2f}" if r.wall_time_s is not None else "-"
         force_p = r.pct("Force")
         wait_p = r.pct(*WAIT_KEYS)
-        pme_p = r.pct("PME mesh")
+        pme_p = r.pct(*PME_KEYS)
         print(
             f"{r.label:<28} {r.hybrid_tag:>8} {r.gpus_selected:>3} {r.ns_per_day:>9.2f} "
             f"{wall_s:>8} {force_p:>6.1f}% {wait_p:>9.1f}% {pme_p:>6.1f}% {r.speedup:>7.2f}x"
@@ -261,7 +262,7 @@ def write_csv(runs: Sequence[GROMACSRun], csv_path: Path) -> None:
                     "neighbor_search_pct": f"{r.pct('Neighbor search'):.2f}",
                     "force_pct": f"{r.pct('Force'):.2f}",
                     "wait_comm_pct": f"{r.pct(*WAIT_KEYS):.2f}",
-                    "pme_mesh_pct": f"{r.pct('PME mesh'):.2f}",
+                    "pme_mesh_pct": f"{r.pct(*PME_KEYS):.2f}",
                     "update_constraints_pct": f"{r.pct('Update', 'Constraints'):.2f}",
                     "log_path": str(r.log_path),
                 }
@@ -317,7 +318,7 @@ def write_svg(runs: Sequence[GROMACSRun], svg_path: Path) -> None:
     colors = ["#3182ce", "#38a169", "#e53e3e", "#a0aec0"]
     for i, r in enumerate(runs):
         force_v = r.pct("Force")
-        pme_v = r.pct("PME mesh")
+        pme_v = r.pct(*PME_KEYS)
         wait_v = r.pct(*WAIT_KEYS)
         other_v = max(0.0, 100.0 - (force_v + pme_v + wait_v))
         bx = x1 + i * step + (step - bar_w) / 2
@@ -372,7 +373,7 @@ def write_plot(runs: Sequence[GROMACSRun], plot_path: Path) -> None:
     x = list(range(len(labels)))
 
     force_vals = [r.pct("Force") for r in runs]
-    pme_vals = [r.pct("PME mesh") for r in runs]
+    pme_vals = [r.pct(*PME_KEYS) for r in runs]
     wait_vals = [r.pct(*WAIT_KEYS) for r in runs]
     other_vals = [max(0.0, 100.0 - (f + p + w)) for f, p, w in zip(force_vals, pme_vals, wait_vals)]
 

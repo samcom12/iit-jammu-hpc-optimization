@@ -16,9 +16,12 @@ Load the Spack GROMACS + OpenMPI environment from the repository root:
 # CPU node (loads gromacs@2026.1~cuda -> gmx_mpi with AVX-512):
 source ../env/setup_modules.sh
 
-# GPU node (loads gromacs@2026.1+cuda and cuda@13.3.0 nsys/ncu):
+# GPU node (auto-loads custom $HOME/apps/gromacs-2026.1-gpu-a100 if built, plus cuda@13.3.0 nsys/ncu):
 source ../env/setup_modules.sh --gpu
 ```
+
+> **Building Maximum-Performance GPU GROMACS (`CUDA 13.2` + `SM=80` + `AVX_512`):**
+> See [../docs/INSTALL_GROMACS_GPU.md](../docs/INSTALL_GROMACS_GPU.md) and run `../env/build_gromacs_gpu.sh` on `login01` so `setup_modules.sh --gpu` activates both thread-MPI `gmx` and GPU-aware `gmx_mpi`.
 
 > **Note on Spack `gmx_mpi` vs. thread-MPI `gmx`:**
 > Spack builds GROMACS with external OpenMPI (`gmx_mpi`), where MPI ranks are launched via `mpirun -np <N> gmx_mpi mdrun -ntomp <T>`. The lab scripts auto-detect `gmx_mpi` vs. thread-MPI `gmx` and pass the appropriate flags automatically.

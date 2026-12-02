@@ -29,8 +29,11 @@ iit-jammu-hpc-optimization/
 ├── README.md                     # Workshop overview, prerequisites, quickstart
 ├── slides/                       # Slide deck placeholder & outline (HPC_Optimization_IIT_Jammu.pdf)
 ├── env/
-│   ├── setup_modules.sh          # Spack (/home/apps/spack) & Lmod environment setup
+│   ├── setup_modules.sh          # Spack (/home/apps/spack) & custom GPU GROMACS loader
+│   ├── build_gromacs_gpu.sh      # Builds CUDA 13.2 + SM_80 + AVX_512 GROMACS (gmx & gmx_mpi)
 │   └── spack.yaml                # Reproducible Spack environment specification
+├── docs/
+│   └── INSTALL_GROMACS_GPU.md    # Seamless A100 GROMACS GPU build & tuning guide
 ├── 01_openfoam_lab/              # Lab 1: 3D cavity OpenFOAM decomposition, NUMA pinning & VTune/Advisor
 ├── 02_gromacs_lab/               # Lab 2: GROMACS hybrid MPI/OpenMP, -pin/-dlb/-npme, GPU offload & nsys
 ├── reference_results/            # Sample/reference logs & analysis examples
@@ -46,7 +49,7 @@ This repository is pre-configured to leverage the cluster Spack installation (`/
 | Component | Cluster Spack / Module | Role |
 | :--- | :--- | :--- |
 | **OpenFOAM** | `openfoam@2512` (`+scotch`) | Lab 1 solver (`simpleFoam`, `blockMesh`, `decomposePar`) |
-| **GROMACS** | `gromacs@2026.1` (`~cuda` / `+cuda`) | Lab 2 MD engine (`gmx_mpi`) |
+| **GROMACS** | `gromacs@2026.1` (`~cuda`) or custom A100 build (`build_gromacs_gpu.sh`) | Lab 2 MD engine (`gmx` / `gmx_mpi`, see [INSTALL_GROMACS_GPU.md](docs/INSTALL_GROMACS_GPU.md)) |
 | **MPI** | `openmpi@5.0.10` / `openmpi@4.1.8` | Rank placement & core/NUMA binding (`--bind-to core`) |
 | **CPU Profilers** | `intel-oneapi-vtune@2026.2.0`, `intel-oneapi-advisor@2026.0.0` | Hotspots, memory access, and Roofline analysis (`vtune`, `advisor`) |
 | **GPU Profilers** | `cuda@13.3.0` (`nsys`, `ncu`) | Nsight Systems timeline & Nsight Compute kernel analysis |
@@ -67,7 +70,10 @@ This repository is pre-configured to leverage the cluster Spack installation (`/
    # Load CPU stack (OpenFOAM 2512, GROMACS 2026.1 CPU, OpenMPI 5.0.10, VTune, Advisor)
    source env/setup_modules.sh
 
-   # Or on a GPU node (loads GROMACS +CUDA and Nsight Systems/Compute from cuda@13.3.0):
+   # Optional: build maximum-performance A100 GPU GROMACS (CUDA 13.2 + SM_80 + AVX_512)
+   # ./env/build_gromacs_gpu.sh --jobs 24
+
+   # Or on a GPU node (auto-loads custom A100 GROMACS + Nsight Systems/Compute from cuda@13.3.0):
    source env/setup_modules.sh --gpu --profilers
    ```
 

@@ -51,7 +51,8 @@ if [[ "$DRY_RUN" -eq 0 ]] && ! command -v gmx_mpi >/dev/null 2>&1 && ! command -
     fi
 fi
 
-GMX_BIN="$(command -v gmx_mpi 2>/dev/null || command -v gmx 2>/dev/null || echo "gmx_mpi")"
+# Prefer thread-MPI `gmx` for lowest single-node GPU latency, falling back to `gmx_mpi`
+GMX_BIN="$(command -v gmx 2>/dev/null || command -v gmx_mpi 2>/dev/null || echo "gmx_mpi")"
 IS_EXTERNAL_MPI=1
 if [[ "$DRY_RUN" -eq 0 ]]; then
     if ! command -v "$GMX_BIN" >/dev/null 2>&1; then

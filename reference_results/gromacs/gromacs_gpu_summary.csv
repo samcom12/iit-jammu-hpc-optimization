@@ -1,0 +1,4 @@
+label,version,simd,mpi_ranks,omp_threads,gpus_selected,ns_per_day,hour_per_ns,core_time_s,wall_time_s,speedup,neighbor_search_pct,force_pct,wait_comm_pct,pme_mesh_pct,update_constraints_pct,log_path
+06_a100_cpu_only_8c,2026.1,AVX_512,1,8,0,21.4530,1.1190,1288.855,161.107,1.0000,4.40,58.70,0.00,31.90,2.50,reference_results/gromacs/06_a100_cpu_only_8c.log
+07_a100_gpu_nb_only,2026.1,AVX_512,1,8,1,60.1460,0.3990,459.540,57.463,2.8036,2.00,87.90,12.90,87.10,0.00,reference_results/gromacs/07_a100_gpu_nb_only.log
+08_a100_gpu_resident,2026.1,AVX_512,1,8,1,337.2190,0.0710,81.550,10.249,15.7190,10.50,0.10,91.40,10.40,0.00,reference_results/gromacs/08_a100_gpu_resident.log

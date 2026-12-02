@@ -19,9 +19,9 @@ SPEC.loader.exec_module(parse_mdlog)
 
 
 class TestParseGROMACSLog(unittest.TestCase):
-    def test_parse_reference_logs_including_split_pme(self) -> None:
+    def test_parse_reference_logs_including_split_pme_and_a100(self) -> None:
         logs = sorted(REF_DIR.glob("*.log"))
-        self.assertEqual(len(logs), 7)
+        self.assertEqual(len(logs), 8)
         runs = [parse_mdlog.parse_mdlog(p) for p in logs]
         parse_mdlog.compute_speedups(runs, baseline_idx=0)
 
@@ -37,10 +37,12 @@ class TestParseGROMACSLog(unittest.TestCase):
         self.assertAlmostEqual(runs[4].pct("PME mesh"), 14.2)
         self.assertAlmostEqual(runs[4].pct("Wait + Recv. PME F"), 34.8)
 
-        # Sample GPU-resident run
-        self.assertEqual(runs[6].gpus_selected, 1)
-        self.assertAlmostEqual(runs[6].ns_per_day, 175.135)
-        self.assertAlmostEqual(runs[6].pct("Wait GPU NB local"), 62.2)
+        # Real A100 GPU-resident run on rkgpu001
+        self.assertEqual(runs[7].label, "08_a100_gpu_resident")
+        self.assertEqual(runs[7].gpus_selected, 1)
+        self.assertEqual(runs[7].simd, "AVX_512")
+        self.assertAlmostEqual(runs[7].ns_per_day, 337.219)
+        self.assertAlmostEqual(runs[7].pct("PME GPU mesh"), 10.4)
 
     def test_resolve_dir_and_write_csv_and_svg(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:

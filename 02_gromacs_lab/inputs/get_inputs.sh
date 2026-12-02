@@ -85,7 +85,23 @@ IIT Jammu Workshop Water Box (${NWAT} molecules)
 [ molecules ]
 SOL    ${NWAT}
 EOF
-    "$GMX_BIN" grompp -f "$MDP_FILE" -po "${WORK_DIR}/mdout.mdp" -c "${WORK_DIR}/water.gro" -p "${WORK_DIR}/topol.top" -o "$OUT_TPR" -maxwarn 2
+cat > "${WORK_DIR}/em.mdp" <<EOF
+integrator               = steep
+nsteps                   = 200
+emtol                    = 500.0
+cutoff-scheme            = Verlet
+coulombtype              = PME
+rcoulomb                 = 1.0
+rvdw                     = 1.0
+EOF
+    "$GMX_BIN" grompp -f "${WORK_DIR}/em.mdp" -po "${WORK_DIR}/em_out.mdp" -c "${WORK_DIR}/water.gro" -p "${WORK_DIR}/topol.top" -o "${WORK_DIR}/em.tpr" -maxwarn 2 >/dev/null 2>&1
+    echo "[INFO] Relaxing water box with 200-step energy minimization..."
+    if [[ "$GMX_BIN" == *gmx_mpi ]]; then
+        mpirun -np 1 --bind-to none "$GMX_BIN" mdrun -s "${WORK_DIR}/em.tpr" -ntomp 4 -noconfout -c "${WORK_DIR}/em.gro" -o "${WORK_DIR}/em.trr" -e "${WORK_DIR}/em.edr" -g "${WORK_DIR}/em.log" >/dev/null 2>&1
+    else
+        "$GMX_BIN" mdrun -s "${WORK_DIR}/em.tpr" -ntmpi 1 -ntomp 4 -noconfout -c "${WORK_DIR}/em.gro" -o "${WORK_DIR}/em.trr" -e "${WORK_DIR}/em.edr" -g "${WORK_DIR}/em.log" >/dev/null 2>&1
+    fi
+    "$GMX_BIN" grompp -f "$MDP_FILE" -po "${WORK_DIR}/mdout.mdp" -c "${WORK_DIR}/em.gro" -p "${WORK_DIR}/topol.top" -o "$OUT_TPR" -maxwarn 2
 else
     echo "[ERROR] Invalid --mode '$MODE' (use 'local' or 'download')" >&2
     exit 1

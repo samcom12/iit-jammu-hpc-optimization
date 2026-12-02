@@ -50,6 +50,7 @@ if [[ "$USE_GPU" -eq 0 ]] && command -v nvidia-smi >/dev/null 2>&1; then
 fi
 
 SPACK_ROOT="${SPACK_ROOT:-/home/apps/spack}"
+GROMACS_GPU_PREFIX="${GROMACS_GPU_PREFIX:-${HOME}/apps/gromacs-2026.1-gpu-a100}"
 SPACK_OPENFOAM_SPEC="${SPACK_OPENFOAM_SPEC:-openfoam@2512}"
 SPACK_GROMACS_CPU_SPEC="${SPACK_GROMACS_CPU_SPEC:-gromacs@2026.1~cuda}"
 SPACK_GROMACS_GPU_SPEC="${SPACK_GROMACS_GPU_SPEC:-gromacs@2026.1+cuda}"
@@ -83,9 +84,19 @@ if [[ -f "${SPACK_ROOT}/share/spack/setup-env.sh" ]]; then
     spack unload --all >/dev/null 2>&1 || true
 
     if [[ "$USE_GPU" -eq 1 ]]; then
-        # Load GPU GROMACS + matching OpenMPI 4.1.8+cuda (load MPI after nvhpc deps)
-        _spack_try_load "$SPACK_GROMACS_GPU_SPEC" || _spack_try_load "$SPACK_GROMACS_CPU_SPEC" || true
         _spack_try_load "$SPACK_MPI_GPU_SPEC" || _spack_try_load "openmpi@4.1.8+cuda" || true
+        if [[ -f "${GROMACS_GPU_PREFIX}/bin/GMXRC" ]]; then
+            # Temporarily disable nounset because GMXRC references unset env vars
+            set +u
+            # shellcheck disable=SC1091
+            source "${GROMACS_GPU_PREFIX}/bin/GMXRC"
+            set -u
+            echo "[OK] Loaded custom GPU GROMACS from ${GROMACS_GPU_PREFIX}"
+        else
+            # Fallback to Spack GROMACS+CUDA if custom CUDA 13.2 build is not yet installed
+            _spack_try_load "$SPACK_GROMACS_GPU_SPEC" || _spack_try_load "$SPACK_GROMACS_CPU_SPEC" || true
+            _spack_try_load "$SPACK_MPI_GPU_SPEC" || _spack_try_load "openmpi@4.1.8+cuda" || true
+        fi
     else
         _spack_try_load "$SPACK_MPI_SPEC" || true
         _spack_try_load "$SPACK_OPENFOAM_SPEC" || true
@@ -127,7 +138,8 @@ if command -v nvidia-smi >/dev/null 2>&1; then
 fi
 echo "  mpirun     : $(command -v mpirun 2>/dev/null || echo 'not found')"
 echo "  simpleFoam : $(command -v simpleFoam 2>/dev/null || echo 'not found')"
-echo "  gmx_mpi    : $(command -v gmx_mpi 2>/dev/null || command -v gmx 2>/dev/null || echo 'not found')"
+echo "  gmx        : $(command -v gmx 2>/dev/null || echo 'not found')"
+echo "  gmx_mpi    : $(command -v gmx_mpi 2>/dev/null || echo 'not found')"
 echo "  vtune      : $(command -v vtune 2>/dev/null || echo 'not found')"
 echo "  advisor    : $(command -v advisor 2>/dev/null || echo 'not found')"
 echo "  nsys       : $(command -v nsys 2>/dev/null || echo 'not found')"
