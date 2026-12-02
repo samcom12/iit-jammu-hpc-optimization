@@ -27,7 +27,7 @@ Companion repository for the 3-hour hands-on workshop **"Contrasting Performance
 ```text
 iit-jammu-hpc-optimization/
 ├── README.md                     # Workshop overview, prerequisites, quickstart
-├── slides/                       # Slide deck placeholder & outline (HPC_Optimization_IIT_Jammu.pdf)
+├── slides/                       # 36-slide HTML5 deck (HPC_Optimization_IIT_Jammu.html) & PDF instructions
 ├── env/
 │   ├── setup_modules.sh          # Spack (/home/apps/spack) & custom GPU GROMACS loader
 │   ├── build_gromacs_gpu.sh      # Builds CUDA 13.2 + SM_80 + AVX_512 GROMACS (gmx & gmx_mpi)
