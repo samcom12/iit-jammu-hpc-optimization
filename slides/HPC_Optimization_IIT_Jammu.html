@@ -24,7 +24,7 @@
     height: 100%; width: 100%;
     background: #050814;
     color: var(--text);
-    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-family: 'Inter', 'DejaVu Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
     overflow: hidden;
   }
   .deck-viewport {
@@ -39,10 +39,10 @@
     background: radial-gradient(circle at 88% 12%, rgba(56,189,248,0.10), transparent 42%),
                 radial-gradient(circle at 10% 90%, rgba(52,211,153,0.08), transparent 38%),
                 linear-gradient(155deg, #0b1120 0%, #0f172a 100%);
-    border: 1px solid rgba(148,163,184,0.20);
+    border: 1px solid rgba(148,163,184,0.22);
     border-radius: 14px;
     box-shadow: 0 24px 64px rgba(0,0,0,0.65);
-    padding: 36px 46px 48px;
+    padding: 30px 42px 36px;
     position: relative;
     overflow: hidden;
     flex-direction: column;
@@ -51,11 +51,10 @@
   .slide.active { display: flex; animation: fadeIn 0.22s ease-out; }
   @keyframes fadeIn { from { opacity: 0.4; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
-  /* Header & Footer */
   .slide-header {
     display: flex; align-items: center; justify-content: space-between;
     border-bottom: 1px solid rgba(148,163,184,0.18);
-    padding-bottom: 10px; margin-bottom: 14px;
+    padding-bottom: 8px; margin-bottom: 10px;
   }
   .module-pill {
     font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
@@ -66,59 +65,63 @@
   .module-pill.gmx { background: rgba(52,211,153,0.14); color: var(--emerald); border-color: rgba(52,211,153,0.35); }
   .module-pill.lab { background: rgba(167,139,250,0.14); color: var(--violet); border-color: rgba(167,139,250,0.35); }
 
-  .stage-bar {
-    display: flex; gap: 6px; align-items: center; font-size: 11px; color: var(--muted);
-  }
+  .stage-bar { display: flex; gap: 6px; align-items: center; font-size: 11px; color: var(--muted); }
   .stage-step {
     padding: 2px 8px; border-radius: 4px; background: rgba(30,41,59,0.8); border: 1px solid var(--border);
   }
   .stage-step.on { background: rgba(56,189,248,0.2); color: #e0f2fe; border-color: var(--accent); font-weight: 600; }
 
-  h1 { font-size: clamp(26px, 3.0vw, 40px); line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; }
-  h2 { font-size: clamp(20px, 2.2vw, 29px); line-height: 1.2; font-weight: 750; color: #f8fafc; margin-bottom: 10px; }
-  h3 { font-size: 15px; font-weight: 700; color: var(--accent); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.04em; }
-  p, li { font-size: clamp(13px, 1.25vw, 16px); line-height: 1.48; color: #cbd5e1; }
+  h1 { font-size: clamp(26px, 2.9vw, 38px); line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; color: #f8fafc; }
+  h2 { font-size: clamp(19px, 2.0vw, 26px); line-height: 1.2; font-weight: 750; color: #f8fafc; margin-bottom: 8px; }
+  h3 { font-size: 13.5px; font-weight: 700; color: var(--accent); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.04em; }
+  p, li { font-size: clamp(12.5px, 1.15vw, 15px); line-height: 1.44; color: #cbd5e1; }
   ul { padding-left: 18px; }
-  li { margin-bottom: 6px; }
+  li { margin-bottom: 5px; }
   strong { color: #ffffff; }
 
-  .content { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 12px; min-height: 0; }
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; }
+  .content { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 10px; min-height: 0; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: stretch; }
   .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-items: stretch; }
-  .grid-60-40 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; align-items: stretch; }
-  .grid-40-60 { display: grid; grid-template-columns: 1fr 1.35fr; gap: 18px; align-items: stretch; }
+  .grid-60-40 { display: grid; grid-template-columns: 1.38fr 1fr; gap: 16px; align-items: stretch; }
+  .grid-65-35 { display: grid; grid-template-columns: 1.55fr 1fr; gap: 16px; align-items: stretch; }
 
   .card {
-    background: rgba(17,24,39,0.82);
-    border: 1px solid rgba(148,163,184,0.20);
+    background: rgba(17,24,39,0.86);
+    border: 1px solid rgba(148,163,184,0.22);
     border-radius: 10px;
-    padding: 14px 16px;
+    padding: 12px 15px;
     display: flex; flex-direction: column; gap: 6px;
   }
-  .card.highlight-cyan { border-color: rgba(56,189,248,0.45); background: rgba(14,116,144,0.12); }
-  .card.highlight-amber { border-color: rgba(251,191,36,0.45); background: rgba(180,83,9,0.12); }
-  .card.highlight-emerald { border-color: rgba(52,211,153,0.45); background: rgba(6,95,70,0.14); }
-  .card.highlight-rose { border-color: rgba(251,113,133,0.45); background: rgba(159,18,57,0.12); }
+  .card.highlight-cyan { border-color: rgba(56,189,248,0.45); background: rgba(14,116,144,0.13); }
+  .card.highlight-amber { border-color: rgba(251,191,36,0.45); background: rgba(180,83,9,0.13); }
+  .card.highlight-emerald { border-color: rgba(52,211,153,0.45); background: rgba(6,95,70,0.15); }
+  .card.highlight-rose { border-color: rgba(251,113,133,0.45); background: rgba(159,18,57,0.13); }
+
+  .chart-card {
+    background: #0b1120; border: 1px solid rgba(148,163,184,0.24); border-radius: 10px;
+    padding: 8px; display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .chart-card img { width: 100%; height: auto; max-height: 100%; object-fit: contain; border-radius: 6px; display: block; }
 
   .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
   .kpi {
-    background: rgba(30,41,59,0.68); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
+    background: rgba(30,41,59,0.72); border: 1px solid var(--border); border-radius: 10px; padding: 10px 13px;
   }
-  .kpi .val { font-size: clamp(20px, 2.2vw, 30px); font-weight: 800; color: var(--accent); line-height: 1.1; }
+  .kpi .val { font-size: clamp(19px, 2.0vw, 28px); font-weight: 800; color: var(--accent); line-height: 1.1; }
   .kpi .val.emerald { color: var(--emerald); }
   .kpi .val.amber { color: var(--amber); }
   .kpi .val.rose { color: var(--rose); }
-  .kpi .lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .kpi .lbl { font-size: 11.5px; color: var(--muted); margin-top: 4px; line-height: 1.3; }
 
   pre.prof {
     background: var(--code-bg);
     border: 1px solid #1e293b;
     border-left: 3px solid var(--accent);
     border-radius: 8px;
-    padding: 10px 12px;
-    font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, monospace;
-    font-size: clamp(10.5px, 0.95vw, 12.5px);
-    line-height: 1.42;
+    padding: 9px 11px;
+    font-family: 'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, monospace;
+    font-size: clamp(9.5px, 0.88vw, 11.8px);
+    line-height: 1.38;
     color: #e2e8f0;
     overflow: hidden;
     white-space: pre;
@@ -133,43 +136,40 @@
   .hl-dim { color: #64748b; }
 
   code {
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
-    background: rgba(30,41,59,0.9); padding: 1px 6px; border-radius: 4px;
-    color: #bae6fd; font-size: 0.9em;
+    font-family: 'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace;
+    background: rgba(30,41,59,0.92); padding: 1px 5px; border-radius: 4px;
+    color: #bae6fd; font-size: 0.88em;
   }
 
-  table { width: 100%; border-collapse: collapse; font-size: clamp(11.5px, 1.05vw, 14px); }
+  table { width: 100%; border-collapse: collapse; font-size: clamp(11px, 0.96vw, 13.5px); }
   th {
-    text-align: left; padding: 7px 10px;
-    background: rgba(30,41,59,0.9); color: var(--accent);
+    text-align: left; padding: 6px 9px;
+    background: rgba(30,41,59,0.92); color: var(--accent);
     border-bottom: 1px solid var(--border); font-weight: 700;
   }
-  td { padding: 6px 10px; border-bottom: 1px solid rgba(51,65,85,0.45); color: #e2e8f0; }
-  tr.win td { background: rgba(52,211,153,0.10); font-weight: 600; }
-  tr.warn td { background: rgba(251,113,133,0.10); }
+  td { padding: 5.5px 9px; border-bottom: 1px solid rgba(51,65,85,0.45); color: #e2e8f0; }
+  tr.win td { background: rgba(52,211,153,0.11); font-weight: 600; }
+  tr.warn td { background: rgba(251,113,133,0.11); }
 
   .slide-footer {
     display: flex; justify-content: space-between; align-items: center;
     font-size: 11px; color: var(--muted);
-    border-top: 1px solid rgba(148,163,184,0.14);
-    padding-top: 8px; margin-top: 8px;
+    border-top: 1px solid rgba(148,163,184,0.15);
+    padding-top: 7px; margin-top: 6px;
   }
 
-  .title-hero {
-    display: flex; flex-direction: column; justify-content: center; height: 100%; gap: 18px;
-  }
-  .subtitle { font-size: clamp(16px, 1.5vw, 20px); color: #cbd5e1; max-width: 82%; }
-  .badge-strip { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+  .title-hero { display: flex; flex-direction: column; justify-content: center; height: 100%; gap: 16px; }
+  .subtitle { font-size: clamp(15px, 1.4vw, 19px); color: #cbd5e1; max-width: 86%; line-height: 1.45; }
+  .badge-strip { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 2px; }
   .badge {
-    font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 6px;
-    background: rgba(30,41,59,0.9); border: 1px solid var(--border); color: #e2e8f0;
+    font-size: 11.5px; font-weight: 600; padding: 5px 11px; border-radius: 6px;
+    background: rgba(30,41,59,0.92); border: 1px solid var(--border); color: #e2e8f0;
   }
 
-  /* Controls & HUD */
   .hud {
     position: fixed; bottom: 12px; right: 18px; z-index: 40;
     display: flex; gap: 8px; align-items: center;
-    background: rgba(15,23,42,0.88); border: 1px solid var(--border);
+    background: rgba(15,23,42,0.9); border: 1px solid var(--border);
     padding: 6px 10px; border-radius: 8px; font-size: 12px; color: var(--muted);
   }
   .hud button {
@@ -177,28 +177,16 @@
     padding: 3px 9px; border-radius: 5px; cursor: pointer; font-size: 12px;
   }
   .hud button:hover { border-color: var(--accent); color: var(--accent); }
-  .progress-track {
-    position: fixed; bottom: 0; left: 0; width: 100%; height: 3px; background: rgba(30,41,59,0.8); z-index: 50;
-  }
+  .progress-track { position: fixed; bottom: 0; left: 0; width: 100%; height: 3px; background: rgba(30,41,59,0.8); z-index: 50; }
   .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--emerald)); transition: width 0.2s; }
 
-  /* Grid overview */
-  .overview-overlay {
-    display: none; position: fixed; inset: 0; z-index: 100;
-    background: rgba(2,6,23,0.94); padding: 28px; overflow-y: auto;
-  }
+  .overview-overlay { display: none; position: fixed; inset: 0; z-index: 100; background: rgba(2,6,23,0.94); padding: 28px; overflow-y: auto; }
   .overview-overlay.open { display: block; }
-  .overview-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; margin-top: 16px;
-  }
-  .ov-item {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
-    padding: 12px; cursor: pointer; font-size: 12px;
-  }
+  .overview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; margin-top: 16px; }
+  .ov-item { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px; cursor: pointer; font-size: 12px; }
   .ov-item:hover, .ov-item.current { border-color: var(--accent); }
   .ov-num { color: var(--accent); font-weight: 700; margin-bottom: 4px; }
 
-  /* Speaker Notes Drawer */
   .notes-drawer {
     display: none; position: fixed; left: 20px; bottom: 52px; max-width: 560px; z-index: 60;
     background: rgba(15,23,42,0.96); border: 1px solid var(--accent); border-radius: 8px;
@@ -208,13 +196,26 @@
 
   @media print {
     @page { size: 16in 9in; margin: 0; }
-    html, body { background: #0b1120; overflow: visible; height: auto; }
+    html, body { background: #0b1120; overflow: visible; height: auto; width: 16in; }
     .hud, .progress-track, .overview-overlay, .notes-drawer { display: none !important; }
-    .deck-viewport { display: block; height: auto; width: auto; }
+    .deck-viewport { display: block; height: auto; width: 16in; }
     .slide {
-      display: flex !important; width: 16in; height: 9in; page-break-after: always;
+      display: flex !important;
+      width: 16in; height: 9in;
+      padding: 0.42in 0.56in 0.40in;
       border: none; border-radius: 0; box-shadow: none; margin: 0;
+      page-break-after: always; break-after: page;
+      background: #0b1120 !important;
     }
+    .slide:last-child { page-break-after: auto; break-after: auto; }
+    h1 { font-size: 36pt; }
+    h2 { font-size: 24pt; margin-bottom: 8pt; }
+    h3 { font-size: 12pt; }
+    p, li { font-size: 12.5pt; line-height: 1.42; }
+    table { font-size: 11pt; }
+    pre.prof { font-size: 10pt; line-height: 1.36; }
+    .kpi .val { font-size: 26pt; }
+    .kpi .lbl { font-size: 10.5pt; }
   }
 </style>
 </head>
@@ -223,7 +224,7 @@
 <div class="deck-viewport" id="deck">
 
 <!-- SLIDE 1: TITLE -->
-<section class="slide active" data-notes="Welcome participants. Frame the 3-hour workshop around one core contrast: OpenFOAM is memory-bandwidth & halo bound, while GROMACS is compute, SIMD, latency, and GPU-offload bound. All benchmark numbers shown are live measurements from this cluster.">
+<section class="slide active" data-notes="Frame the 3-hour IIT Jammu workshop around two flagship codes with opposite performance bottlenecks. Every number is directly measured from rkcn051, rkcn055, rkgpu001, and rkgpu002.">
   <div class="slide-header">
     <span class="module-pill">IIT Jammu HPC Optimization Workshop • 3-Hour Session</span>
     <span class="stage-bar"><code>github.com/samcom12/iit-jammu-hpc-optimization</code></span>
@@ -231,17 +232,17 @@
   <div class="title-hero">
     <span class="module-pill" style="width:fit-content">Iterative Profiling-Driven Case Study</span>
     <h1>Contrasting HPC Bottlenecks:<br><span style="color:var(--amber)">OpenFOAM (CFD)</span> vs. <span style="color:var(--emerald)">GROMACS (MD)</span></h1>
-    <p class="subtitle">From naive execution to hardware-aware performance using real cluster profiles on dual-socket <strong>Intel Xeon Gold 6240R</strong> (48 cores, AVX-512) and <strong>NVIDIA A100 80GB</strong> nodes.</p>
+    <p class="subtitle">From naive execution to hardware-aware performance using verbatim cluster profiler outputs on dual-socket <strong>Intel Xeon Gold 6240R</strong> (48 cores, AVX-512) and <strong>NVIDIA A100 80GB</strong> nodes.</p>
     <div class="kpi-row">
-      <div class="kpi"><div class="val amber">1.33×</div><div class="lbl">OpenFOAM 24→48c scaling<br>(Memory-Bandwidth Wall)</div></div>
+      <div class="kpi"><div class="val amber">1.33×</div><div class="lbl">OpenFOAM 24→48c scaling<br>(Memory-Bandwidth Wall, 66.7% eff.)</div></div>
       <div class="kpi"><div class="val">79.95</div><div class="lbl">GROMACS 48-core CPU ns/day<br>(48 MPI × 1 OpenMP AVX-512)</div></div>
-      <div class="kpi"><div class="val emerald">337.22</div><div class="lbl">GROMACS A100 ns/day<br>(Full GPU-Resident)</div></div>
-      <div class="kpi"><div class="val emerald">15.72×</div><div class="lbl">GPU-Resident Speedup<br>(vs. 8 CPU cores + 4.5× fewer PCIe copies)</div></div>
+      <div class="kpi"><div class="val emerald">337.22</div><div class="lbl">GROMACS A100 ns/day (nsys)<br>(366.87 bare on rkgpu002)</div></div>
+      <div class="kpi"><div class="val emerald">15.72×</div><div class="lbl">GPU-Resident Speedup<br>(vs. 8c CPU + 4.49× fewer PCIe copies)</div></div>
     </div>
     <div class="badge-strip">
       <span class="badge">OpenFOAM v2512 (+scotch)</span>
       <span class="badge">GROMACS 2026.1 (AVX_512 + CUDA 13.2 SM_80)</span>
-      <span class="badge">NVIDIA Nsight Systems (nsys)</span>
+      <span class="badge">NVIDIA Nsight Systems 2026.1.3</span>
       <span class="badge">Intel VTune &amp; Advisor Roofline</span>
     </div>
   </div>
@@ -249,7 +250,7 @@
 </section>
 
 <!-- SLIDE 2: SCHEDULE -->
-<section class="slide" data-notes="Walk through the 3-hour pacing. Emphasize that Part 4 keeps runs under 60-90 seconds so participants can iterate 3-4 times.">
+<section class="slide" data-notes="Walk through the 3-hour pacing. Emphasize that Part 4 keeps runs under 60-90s so participants can iterate 3-4 times and verify outputs with parse_times.py and parse_mdlog.py.">
   <div class="slide-header">
     <span class="module-pill">Module 1 • Playbook</span>
     <span class="stage-bar"><span class="stage-step on">Agenda</span></span>
@@ -259,110 +260,86 @@
     <table>
       <thead><tr><th>Time</th><th>Duration</th><th>Segment</th><th>Core Focus &amp; Profiler Artifacts</th></tr></thead>
       <tbody>
-        <tr><td>0:00 – 0:25</td><td>25 min</td><td><strong>Part 1: Optimization Playbook</strong></td><td>Amdahl/Gustafson, Roofline AI, 4-step workflow, profiler selection</td></tr>
-        <tr><td>0:25 – 1:05</td><td>40 min</td><td><strong>Part 2: Case Study 1 — OpenFOAM</strong></td><td>FVM SpMV logs, memory wall (24 vs 48c), <code>scotch</code>, NUMA pinning</td></tr>
-        <tr><td>1:05 – 1:20</td><td>15 min</td><td><strong>Break &amp; Cluster Check</strong></td><td><code>source env/setup_modules.sh</code>, verify <code>simpleFoam</code> &amp; <code>gmx_mpi</code></td></tr>
-        <tr><td>1:20 – 2:00</td><td>40 min</td><td><strong>Part 3: Case Study 2 — GROMACS</strong></td><td>SIMD, hybrid MPI×OMP, <code>md.log</code> wallcycle, <code>-npme</code> imbalance, A100 + <code>nsys</code></td></tr>
+        <tr><td>0:00 – 0:25</td><td>25 min</td><td><strong>Part 1: Optimization Playbook</strong></td><td>Amdahl vs. Gustafson, Roofline AI, 4-step workflow, profiler stack</td></tr>
+        <tr><td>0:25 – 1:05</td><td>40 min</td><td><strong>Part 2: Case Study 1 — OpenFOAM</strong></td><td><code>DICPCG</code> SpMV logs (87% iters), memory wall (24 vs 48c), <code>scotch</code>, NUMA pinning</td></tr>
+        <tr><td>1:05 – 1:20</td><td>15 min</td><td><strong>Break &amp; Cluster Check</strong></td><td><code>source env/setup_modules.sh</code>, verify <code>simpleFoam</code>, <code>gmx_mpi</code>, <code>gmx</code></td></tr>
+        <tr><td>1:20 – 2:00</td><td>40 min</td><td><strong>Part 3: Case Study 2 — GROMACS</strong></td><td><code>AVX_512</code>, 48c hybrid sweep, <code>md.log</code> wallcycle, <code>-npme 1</code> stall, A100 + <code>nsys</code></td></tr>
         <tr class="win"><td>2:00 – 2:50</td><td>50 min</td><td><strong>Part 4: Hands-On Labs (1 &amp; 2)</strong></td><td>25 min OpenFOAM + 25 min GROMACS sweeps, CSV &amp; SVG plots</td></tr>
-        <tr><td>2:50 – 3:00</td><td>10 min</td><td><strong>Wrap-Up &amp; Q&amp;A</strong></td><td>Diagnostic checklist &amp; GitHub repo walkthrough</td></tr>
+        <tr><td>2:50 – 3:00</td><td>10 min</td><td><strong>Wrap-Up &amp; Q&amp;A</strong></td><td>Diagnostic checklist &amp; GitHub repository walkthrough</td></tr>
       </tbody>
     </table>
     <div class="card highlight-cyan">
-      <p><strong>Golden Rule:</strong> Never optimize blind. Every optimization step in this deck starts with a <strong>profiler measurement</strong>, isolates the limiting resource, applies one targeted change, and verifies both speedup and numerical integrity.</p>
+      <p><strong>Golden Rule:</strong> Never optimize blind. Every iteration in this deck starts with a <strong>profiler measurement</strong>, isolates the limiting hardware resource, applies one change, and verifies both speedup and physical accuracy.</p>
     </div>
   </div>
   <div class="slide-footer"><span>Module 1: Optimization Playbook</span><span>Slide 2 / 36</span></div>
 </section>
 
 <!-- SLIDE 3: AMDAHL VS GUSTAFSON -->
-<section class="slide" data-notes="Explain why throwing more cores at a serial or memory-bound phase hits diminishing returns. Connect directly to our 24->48 core OpenFOAM result.">
+<section class="slide" data-notes="Explain why throwing cores at a memory-bound or serial phase fails. Connect to OpenFOAM 24->48c (1.33x) vs GROMACS 8->48c (3.6x).">
   <div class="slide-header">
     <span class="module-pill">Module 1 • Playbook</span>
     <span class="stage-bar"><span class="stage-step on">Scaling Laws</span></span>
   </div>
   <h2>Why Naive Core Scaling Fails: Amdahl vs. Gustafson</h2>
   <div class="content grid-60-40">
-    <div class="card">
+    <div class="card" style="padding:10px;">
       <svg viewBox="0 0 480 265" width="100%" height="100%">
         <rect x="0" y="0" width="480" height="265" fill="#020617" rx="8"/>
         <line x1="55" y1="225" x2="455" y2="225" stroke="#475569" stroke-width="1.5"/>
         <line x1="55" y1="25" x2="55" y2="225" stroke="#475569" stroke-width="1.5"/>
         <text x="255" y="252" fill="#94a3b8" font-size="11" text-anchor="middle">CPU Cores / Ranks (N)</text>
         <text x="18" y="130" fill="#94a3b8" font-size="11" text-anchor="middle" transform="rotate(-90 18,130)">Speedup</text>
-        <!-- Ideal -->
         <line x1="55" y1="225" x2="440" y2="35" stroke="#475569" stroke-dasharray="5,5" stroke-width="1.5"/>
-        <text x="390" y="45" fill="#94a3b8" font-size="10">Ideal Linear (Weak / Gustafson)</text>
-        <!-- Compute-bound GROMACS -->
+        <text x="380" y="46" fill="#94a3b8" font-size="10">Ideal Linear (Gustafson)</text>
         <path d="M55,225 Q180,150 440,68" fill="none" stroke="#34d399" stroke-width="3"/>
-        <text x="315" y="96" fill="#34d399" font-size="11" font-weight="bold">Compute/SIMD Bound (GROMACS)</text>
-        <!-- Memory-bound OpenFOAM -->
+        <text x="305" y="96" fill="#34d399" font-size="11" font-weight="bold">Compute/SIMD Bound (GROMACS)</text>
         <path d="M55,225 Q140,145 250,132 T440,126" fill="none" stroke="#fbbf24" stroke-width="3"/>
-        <text x="265" y="150" fill="#fbbf24" font-size="11" font-weight="bold">Memory-BW Saturated (OpenFOAM)</text>
-        <!-- Serial wall -->
+        <text x="255" y="150" fill="#fbbf24" font-size="11" font-weight="bold">Memory-BW Saturated (OpenFOAM)</text>
         <path d="M55,225 Q120,185 440,178" fill="none" stroke="#fb7185" stroke-width="2" stroke-dasharray="3,3"/>
-        <text x="260" y="196" fill="#fb7185" font-size="10">Amdahl (10% serial / sync limit = 10× max)</text>
+        <text x="245" y="196" fill="#fb7185" font-size="10">Amdahl (10% serial / sync = 10× ceiling)</text>
       </svg>
     </div>
-    <div style="display:flex;flex-direction:column;gap:12px;">
+    <div style="display:flex;flex-direction:column;gap:10px;">
       <div class="card highlight-amber">
         <h3>Strong Scaling (Amdahl's Law)</h3>
-        <p>Fixed problem size (e.g., 314k-cell cavity). Communication, MPI halo, and shared DRAM bandwidth shrink parallel efficiency as cores increase.</p>
+        <p>Fixed problem size (314k-cell cavity). MPI halo, <code>Allreduce</code>, and shared DRAM bandwidth shrink efficiency as cores grow.</p>
       </div>
       <div class="card highlight-emerald">
         <h3>Weak Scaling (Gustafson's Law)</h3>
-        <p>Work per rank stays constant as system grows (e.g., 1M+ atom MD or 50M-cell CFD). Parallel fraction scales with problem size.</p>
+        <p>Work per rank stays constant as system grows (1M+ atoms / 50M cells). Parallel fraction scales with problem size.</p>
       </div>
       <div class="card">
-        <h3>Cluster Reality Check</h3>
-        <p>On Cascade Lake, doubling OpenFOAM cores (24→48) gave only <strong>1.33×</strong> speedup; moving GROMACS to 1× A100 gave <strong>15.72×</strong>.</p>
+        <h3>Cluster Proof Points</h3>
+        <p>On Cascade Lake, doubling OpenFOAM cores (24→48) gave <strong>1.33×</strong>; GROMACS scaled <strong>3.60×</strong> (8→48c CPU) and <strong>15.72×</strong> on 1× A100.</p>
       </div>
     </div>
   </div>
   <div class="slide-footer"><span>Module 1: Optimization Playbook</span><span>Slide 3 / 36</span></div>
 </section>
 
-<!-- SLIDE 4: ROOFLINE MODEL -->
-<section class="slide" data-notes="Explain Arithmetic Intensity (FLOPs / Byte transferred from DRAM). Show OpenFOAM SpMV sitting under the DRAM bandwidth roof vs GROMACS SIMD/GPU sitting near or above the ridge point.">
+<!-- SLIDE 4: ROOFLINE MODEL (300-DPI PNG) -->
+<section class="slide" data-notes="Explain Arithmetic Intensity (FLOPs/Byte). Note the dual theoretical peak reference lines (Cascade Lake ~200 GB/s DRAM, 3.6 TFLOP/s vs A100 1,935 GB/s HBM2e, 19.5 TFLOP/s) and why OpenFOAM sits under the memory slope while GROMACS sits near the compute roof.">
   <div class="slide-header">
     <span class="module-pill">Module 1 • Playbook</span>
     <span class="stage-bar"><span class="stage-step on">Roofline Model</span></span>
   </div>
   <h2>The Roofline Model: Bandwidth Ceiling vs. Compute Ceiling</h2>
-  <div class="content grid-60-40">
-    <div class="card">
-      <svg viewBox="0 0 500 280" width="100%" height="100%">
-        <rect x="0" y="0" width="500" height="280" fill="#020617" rx="8"/>
-        <line x1="60" y1="240" x2="475" y2="240" stroke="#475569" stroke-width="1.5"/>
-        <line x1="60" y1="25" x2="60" y2="240" stroke="#475569" stroke-width="1.5"/>
-        <text x="270" y="266" fill="#94a3b8" font-size="11" text-anchor="middle">Arithmetic Intensity (FLOPs / Byte, log scale)</text>
-        <text x="18" y="135" fill="#94a3b8" font-size="11" text-anchor="middle" transform="rotate(-90 18,135)">Attainable GFLOP/s (log)</text>
-        <!-- Roofline lines -->
-        <polyline points="75,220 265,65 465,65" fill="none" stroke="#38bdf8" stroke-width="3.5"/>
-        <line x1="265" y1="65" x2="265" y2="240" stroke="#334155" stroke-dasharray="4,4"/>
-        <text x="265" y="253" fill="#38bdf8" font-size="10" text-anchor="middle">Ridge Point</text>
-        <text x="125" y="135" fill="#38bdf8" font-size="11" transform="rotate(-39 125,135)">Memory Bandwidth Roof (STREAM GB/s)</text>
-        <text x="365" y="55" fill="#38bdf8" font-size="11" text-anchor="middle">Peak Compute Roof (AVX-512 / A100)</text>
-        <!-- OpenFOAM dot -->
-        <circle cx="145" cy="175" r="8" fill="#fbbf24"/>
-        <text x="158" y="179" fill="#fbbf24" font-size="11" font-weight="bold">OpenFOAM SpMV (~0.17–0.25 FLOP/B)</text>
-        <text x="158" y="194" fill="#94a3b8" font-size="10">Memory-Bandwidth Bound</text>
-        <!-- GROMACS dot -->
-        <circle cx="345" cy="95" r="8" fill="#34d399"/>
-        <text x="345" y="118" fill="#34d399" font-size="11" font-weight="bold" text-anchor="middle">GROMACS NxM Kernels</text>
-        <text x="345" y="132" fill="#94a3b8" font-size="10" text-anchor="middle">Compute / SIMD / GPU Bound</text>
-      </svg>
+  <div class="content grid-65-35">
+    <div class="chart-card">
+      <img src="assets/01_roofline_contrast.png" alt="Dual-architecture Roofline contrast between OpenFOAM SpMV and GROMACS NxM kernels">
     </div>
-    <div style="display:flex;flex-direction:column;gap:12px;">
+    <div style="display:flex;flex-direction:column;gap:10px;">
       <div class="card highlight-cyan">
-        <h3>Key Equation</h3>
-        <p><code>Attainable GFLOP/s = min(Peak_FLOP/s, AI × DRAM_BW)</code></p>
-        <p>Below the ridge point, <strong>adding FLOPs or cores does nothing</strong> — you must reduce bytes moved or improve cache/NUMA locality.</p>
+        <h3>Core Roofline Law</h3>
+        <p><code>Attainable GFLOP/s = min(Peak_FLOP/s, AI × Mem_BW)</code></p>
+        <p>Left of the ridge point, <strong>adding FLOPs or cores cannot help</strong> — you must cut bytes transferred or raise cache/NUMA locality.</p>
       </div>
       <div class="card">
-        <h3>Why This Splits Our Two Codes</h3>
+        <h3>Why Our Two Codes Diverge</h3>
         <ul>
-          <li><strong>OpenFOAM:</strong> Sparse CSR/LDU indirect indexing → low AI → hits DRAM wall early.</li>
-          <li><strong>GROMACS:</strong> Register-blocked 4×4 / 8×4 cluster pairs reuse coordinates in L1/shared mem → high AI → scales with AVX-512 &amp; GPU SMs.</li>
+          <li><strong>OpenFOAM SpMV (~0.20 FLOP/B):</strong> Indirect LDU indexing streams matrices from DRAM every iteration.</li>
+          <li><strong>GROMACS NxM (~6–10 FLOP/B):</strong> Register-blocked <code>4×8</code> / <code>8×4</code> pair-lists reuse coordinates → scales with AVX-512 &amp; A100 HBM2e.</li>
         </ul>
       </div>
     </div>
@@ -371,7 +348,7 @@
 </section>
 
 <!-- SLIDE 5: 4-STEP PLAYBOOK -->
-<section class="slide" data-notes="Present the 4-step iterative loop. Emphasize Step 4 (verify numerical accuracy / residuals / conservation) so optimizations never break physics.">
+<section class="slide" data-notes="Present the 4-step iterative loop. Emphasize Step 4: verify both OpenFOAM continuity errors and GROMACS ensemble thermodynamics.">
   <div class="slide-header">
     <span class="module-pill">Module 1 • Playbook</span>
     <span class="stage-bar"><span class="stage-step on">1. Measure</span><span class="stage-step on">2. Diagnose</span><span class="stage-step on">3. Optimize</span><span class="stage-step on">4. Verify</span></span>
@@ -381,26 +358,26 @@
     <div class="grid-2">
       <div class="card highlight-cyan">
         <h3>Step 1: Measure (Profile Baseline)</h3>
-        <p>Capture wall-clock time, iteration breakdowns, and hardware/MPI counters under realistic, reproducible conditions.</p>
-        <pre class="prof">OpenFOAM: log.simpleFoam + perf/vtune/advisor
+        <p>Capture wall-clock time, iteration breakdowns, and hardware/MPI counters under reproducible settings.</p>
+        <pre class="prof">OpenFOAM: log.simpleFoam + vtune / advisor
 GROMACS : md.log Wallcycle + nsys profile</pre>
       </div>
       <div class="card highlight-amber">
         <h3>Step 2: Diagnose Bottleneck</h3>
-        <p>Classify the dominant limiter before touching code or flags:</p>
+        <p>Identify the active hardware ceiling before tuning:</p>
         <ul>
-          <li>High LLC misses / flat core scaling → <strong>Memory BW / NUMA</strong></li>
-          <li>High Wait/Comm % → <strong>MPI Halo / PP-PME Imbalance</strong></li>
-          <li>High PCIe memcpy count → <strong>Host↔Device Transfers</strong></li>
+          <li>Flat 50%→100% core scaling → <strong>DRAM BW / NUMA</strong></li>
+          <li>High <code>Wait + Recv. PME F</code> → <strong>MPI / PP-PME Imbalance</strong></li>
+          <li>High H2D/D2H memcpy time → <strong>PCIe Bottleneck</strong></li>
         </ul>
       </div>
       <div class="card highlight-emerald">
         <h3>Step 3: Optimize One Axis at a Time</h3>
-        <p>Apply targeted tuning: mesh partitioner (`scotch`), rank pinning (`--bind-to core`), solver (`GAMG`), hybrid `MPI×OMP`, or full GPU residency.</p>
+        <p>Apply targeted changes: <code>scotch</code> partitioning, NUMA pinning (<code>--bind-to core</code>), <code>AVX_512</code>, <code>-dlb yes</code>, or full GPU residency.</p>
       </div>
       <div class="card highlight-rose">
         <h3>Step 4: Verify Speedup &amp; Physics</h3>
-        <p>Confirm wall-clock/<code>ns/day</code> gain <em>and</em> check OpenFOAM continuity errors/residuals or GROMACS conserved energy &amp; temperature.</p>
+        <p>Confirm wall-clock/<code>ns/day</code> speedup <em>and</em> validate OpenFOAM continuity residuals (<code>~1e-18</code>) or GROMACS avg Temp / Conserved Energy.</p>
       </div>
     </div>
   </div>
@@ -408,7 +385,7 @@ GROMACS : md.log Wallcycle + nsys profile</pre>
 </section>
 
 <!-- SLIDE 6: TOOLING OVERVIEW -->
-<section class="slide" data-notes="Map each profiler available in /home/apps/spack on this cluster to the question it answers. Mention LC_ALL=C for Advisor on compute nodes and perf_event_paranoid=2 caveats.">
+<section class="slide" data-notes="Map each profiler in /home/apps/spack to the stage it serves. Note LC_ALL=C for Advisor on compute nodes and perf_event_paranoid=2.">
   <div class="slide-header">
     <span class="module-pill">Module 1 • Playbook</span>
     <span class="stage-bar"><span class="stage-step on">Profiler Stack</span></span>
@@ -418,23 +395,23 @@ GROMACS : md.log Wallcycle + nsys profile</pre>
     <table>
       <thead><tr><th>Layer</th><th>Tool / Command</th><th>What It Exposes</th><th>Stage Used</th></tr></thead>
       <tbody>
-        <tr><td><strong>Built-in App Timers</strong></td><td><code>simpleFoam</code> log / <code>md.log</code> Wallcycle</td><td>Linear solver iters, Force/PME/Wait %</td><td>Every iteration (zero overhead)</td></tr>
-        <tr><td><strong>CPU Hotspots &amp; BW</strong></td><td><code>vtune -collect hotspots / memory-access</code></td><td>CPI, LLC miss stall, DRAM BW saturation</td><td>OpenFOAM deep dive (paranoid ≤ 1)</td></tr>
+        <tr><td><strong>Built-in App Timers</strong></td><td><code>simpleFoam</code> log / <code>md.log</code> Wallcycle</td><td>Solver iters, residuals, Force/PME/Wait %</td><td>Every iteration (zero overhead)</td></tr>
+        <tr><td><strong>CPU Hotspots &amp; BW</strong></td><td><code>vtune -collect hotspots / memory-access</code></td><td>CPI, LLC misses, DRAM BW saturation</td><td>Deep CPU dive (when paranoid ≤ 1)</td></tr>
         <tr><td><strong>Roofline Survey</strong></td><td><code>LC_ALL=C advisor --collect=roofline</code></td><td>Loop FLOPs/Byte vs. L1/L2/DRAM roofs</td><td>Kernel Roofline classification</td></tr>
-        <tr><td><strong>GPU Timeline &amp; PCIe</strong></td><td><code>nsys profile --trace=cuda,nvtx,osrt</code></td><td>CUDA kernels, idle gaps, H2D/D2H memcpy</td><td>GROMACS partial vs. GPU-resident</td></tr>
-        <tr><td><strong>GPU Kernel Roofline</strong></td><td><code>ncu</code> (Nsight Compute, <code>cuda@13.3.0</code>)</td><td>SM occupancy, warp stalls, tensor/FP32</td><td>Single-kernel micro-tuning</td></tr>
+        <tr><td><strong>GPU Timeline &amp; PCIe</strong></td><td><code>nsys profile --trace=cuda,nvtx,osrt</code></td><td>CUDA kernels, idle gaps, H2D/D2H memcpy</td><td>Partial vs. GPU-resident offload</td></tr>
+        <tr><td><strong>GPU Kernel Roofline</strong></td><td><code>ncu</code> (Nsight Compute, <code>cuda@13.3.0</code>)</td><td>SM occupancy, warp stalls, memory throughput</td><td>Single-kernel micro-tuning</td></tr>
         <tr><td><strong>Automated Parsers</strong></td><td><code>parse_times.py</code> &amp; <code>parse_mdlog.py</code></td><td>Speedup, Wait/Comm %, CSV &amp; SVG plots</td><td>Lab 1 &amp; Lab 2 sweeps</td></tr>
       </tbody>
     </table>
     <div class="card">
-      <p><strong>Cluster Tip:</strong> Always load via <code>source env/setup_modules.sh</code> (auto-adds Spack's <code>git</code> on compute nodes) and pass <code>--gpu</code> on <code>rkgpu*</code> nodes to activate <code>CUDA 13.2</code> GROMACS + <code>nsys</code>.</p>
+      <p><strong>Cluster Tip:</strong> Load stack with <code>source env/setup_modules.sh</code> (auto-adds Spack's <code>git</code> on compute nodes lacking <code>/usr/bin/git</code>); pass <code>--gpu</code> on <code>rkgpu*</code> nodes for custom <code>CUDA 13.2</code> GROMACS + <code>nsys</code>.</p>
     </div>
   </div>
   <div class="slide-footer"><span>Module 1: Optimization Playbook</span><span>Slide 6 / 36</span></div>
 </section>
 
 <!-- SLIDE 7: SIDE-BY-SIDE PREVIEW -->
-<section class="slide" data-notes="Preview the direct contrast before diving into Case Study 1.">
+<section class="slide" data-notes="Contrast OpenFOAM vs GROMACS hardware demands before entering Case Study 1.">
   <div class="slide-header">
     <span class="module-pill">Module 1 • Playbook</span>
     <span class="stage-bar"><span class="stage-step on">Side-by-Side Preview</span></span>
@@ -445,22 +422,22 @@ GROMACS : md.log Wallcycle + nsys profile</pre>
       <h3>Case Study 1: OpenFOAM (CFD)</h3>
       <ul>
         <li><strong>Discretization:</strong> Unstructured Finite Volume Method (FVM)</li>
-        <li><strong>Dominant Kernel:</strong> Sparse Matrix-Vector Multiply (<code>DICPCG</code> / <code>GAMG</code>)</li>
-        <li><strong>Memory Pattern:</strong> Irregular indirect array lookups (<code>u[face]</code>)</li>
+        <li><strong>Dominant Kernel:</strong> Sparse Matrix-Vector Multiply (<code>DICPCG</code>)</li>
+        <li><strong>Memory Pattern:</strong> Irregular indirect array lookups (<code>psi[uPtr[face]]</code>)</li>
         <li><strong>Roofline Zone:</strong> <strong>Memory-Bandwidth Bound</strong></li>
-        <li><strong>Communication:</strong> Nearest-neighbor MPI halo exchange + global <code>MPI_Allreduce</code> dot products</li>
-        <li><strong>Top Levers:</strong> <code>scotch</code> decomposition, NUMA/core pinning, preconditioner (<code>GAMG</code>), collated I/O</li>
+        <li><strong>Communication:</strong> MPI halo faces + global <code>MPI_Allreduce</code> every PCG iter</li>
+        <li><strong>Top Levers:</strong> <code>scotch</code> decomposition, NUMA/core pinning, <code>GAMG</code>, collated I/O</li>
       </ul>
     </div>
     <div class="card highlight-emerald">
       <h3>Case Study 2: GROMACS (MD)</h3>
       <ul>
-        <li><strong>Algorithm:</strong> Verlet NxM cluster pair-lists + 3D-FFT PME</li>
+        <li><strong>Algorithm:</strong> Verlet cluster pair-lists + 3D-FFT PME</li>
         <li><strong>Dominant Kernel:</strong> Dense short-range LJ+Coulomb force loops</li>
-        <li><strong>Compute Pattern:</strong> High FLOP/Byte reuse in AVX-512 / GPU registers</li>
-        <li><strong>Roofline Zone:</strong> <strong>Compute / SIMD / Latency Bound</strong></li>
-        <li><strong>Communication:</strong> Frequent 3D-FFT all-to-all (PME) &amp; PP↔PME sync every 2 fs step</li>
-        <li><strong>Top Levers:</strong> Hybrid <code>MPI×OMP</code>, <code>-dlb yes</code>, <code>-npme</code> balance, full GPU residency</li>
+        <li><strong>Compute Pattern:</strong> High FLOP/Byte reuse in <code>AVX_512</code> / GPU registers</li>
+        <li><strong>Roofline Zone:</strong> <strong>Compute / SIMD / GPU-Offload Bound</strong></li>
+        <li><strong>Communication:</strong> 3D-FFT all-to-all (PME) &amp; PP↔PME sync every 2 fs step</li>
+        <li><strong>Top Levers:</strong> <code>AVX_512</code>, <code>MPI×OMP</code>, <code>-dlb yes</code>, <code>-npme</code> balance, GPU residency</li>
       </ul>
     </div>
   </div>
@@ -468,7 +445,7 @@ GROMACS : md.log Wallcycle + nsys profile</pre>
 </section>
 
 <!-- SLIDE 8: CLUSTER HARDWARE -->
-<section class="slide" data-notes="Ground every number in real cluster hardware discovered on rkcn051, rkcn055, and rkgpu001.">
+<section class="slide" data-notes="Ground all metrics in exact cluster hardware captured from lscpu, hwloc-2.13.0, and nvidia-smi.">
   <div class="slide-header">
     <span class="module-pill">Module 1 • Playbook</span>
     <span class="stage-bar"><span class="stage-step on">Target Hardware</span></span>
@@ -478,28 +455,28 @@ GROMACS : md.log Wallcycle + nsys profile</pre>
     <div class="card">
       <h3>CPU Compute Nodes (<code>cpu</code>: <code>rkcn051</code>, <code>rkcn055</code>)</h3>
       <pre class="prof">Model name:          Intel(R) Xeon(R) Gold 6240R @ 2.40GHz
-Architecture:        Cascade Lake (x86_64, AVX-512 2× FMA)
+Architecture:        Cascade Lake (AVX-512, 2× FMA units/core)
 Sockets × Cores:     2 × 24 = <span class="hl-cyan">48 Physical Cores</span> (HT off)
-NUMA Topology:       <span class="hl-amber">2 NUMA Nodes</span> (0-23 | 24-47, 2.1× remote latency)
-L3 Cache:            71.5 MiB (2 × 35.75 MiB shared per socket)
+NUMA Topology:       <span class="hl-amber">2 NUMA Nodes</span> (0-23 | 24-47, 2.10× latency)
+Caches:              L1 32 KiB | L2 1 MiB | L3 2× 35.75 MiB
 OpenFOAM Stack:      openfoam@2512 + openmpi@5.0.10 + scotch@7.0.14
 GROMACS CPU Stack:   gromacs@2026.1~cuda (AVX_512, FFTW 3.3.11)</pre>
     </div>
     <div class="card">
       <h3>GPU Compute Nodes (<code>gpu</code>: <code>rkgpu001</code>, <code>rkgpu002</code>)</h3>
-      <pre class="prof emerald">GPU Accelerator:     <span class="hl-green">NVIDIA A100 80GB PCIe</span> (Ampere, SM_80)
-NVIDIA Driver:       595.58.03 (CUDA Driver 13.2)
+      <pre class="prof emerald">GPU Accelerator:     <span class="hl-green">NVIDIA A100 80GB PCIe</span> (cc 8.0 / SM_80, ECC)
+NVIDIA Driver:       595.58.03 (CUDA Driver 13.20)
 Custom GROMACS:      gromacs@2026.1 (CUDA 13.2 + cuFFT + SM_80 + AVX_512)
 Binaries Built:      <span class="hl-green">gmx</span> (thread_mpi) &amp; <span class="hl-green">gmx_mpi</span> (OpenMPI 4.1.8+cuda)
 Profiler:            NVIDIA Nsight Systems 2026.1.3 (nsys)</pre>
-      <p style="font-size:13px;margin-top:4px;">See <code>docs/INSTALL_GROMACS_GPU.md</code> &amp; <code>env/build_gromacs_gpu.sh</code> for the exact CUDA 13.2 + Driver 595 alignment fix.</p>
+      <p style="font-size:12.5px;margin-top:4px;">See <code>docs/INSTALL_GROMACS_GPU.md</code> &amp; <code>env/build_gromacs_gpu.sh</code> for the CUDA 13.2 build workflow.</p>
     </div>
   </div>
   <div class="slide-footer"><span>Module 1: Optimization Playbook</span><span>Slide 8 / 36</span></div>
 </section>
 
 <!-- SLIDE 9: OPENFOAM COVER -->
-<section class="slide" data-notes="Transition to Module 2: OpenFOAM Case Study.">
+<section class="slide" data-notes="Transition to Module 2: OpenFOAM Case Study. Highlight the verified 87.2% DICPCG iteration share.">
   <div class="slide-header">
     <span class="module-pill of">Module 2 • Case Study 1</span>
     <span class="stage-bar"><span class="stage-step on">OpenFOAM</span></span>
@@ -507,19 +484,19 @@ Profiler:            NVIDIA Nsight Systems 2026.1.3 (nsys)</pre>
   <div class="title-hero">
     <span class="module-pill of" style="width:fit-content">Case Study 1 • Unstructured CFD</span>
     <h1>OpenFOAM Iterative Optimization</h1>
-    <p class="subtitle">Diagnosing why a 314,432-cell 3D cavity solver hits a memory-bandwidth wall, how decomposition &amp; NUMA pinning reshape communication, and why solver selection matters.</p>
+    <p class="subtitle">Diagnosing why a 314,432-cell 3D cavity solver hits a memory-bandwidth wall, how decomposition &amp; NUMA pinning reduce cross-socket variance, and how <code>GAMG</code> cuts SpMV counts.</p>
     <div class="kpi-row">
-      <div class="kpi"><div class="val amber">314,432</div><div class="lbl">Hexahedral Cells (68³)</div></div>
+      <div class="kpi"><div class="val amber">314,432</div><div class="lbl">Hexahedral Cells (68×68×68)</div></div>
       <div class="kpi"><div class="val">simpleFoam</div><div class="lbl">OpenFOAM v2512 (300 steps)</div></div>
-      <div class="kpi"><div class="val amber">60–68</div><div class="lbl">DICPCG Pressure Iters / Step</div></div>
-      <div class="kpi"><div class="val">1.33×</div><div class="lbl">24→48 Core Scaling (BW Wall)</div></div>
+      <div class="kpi"><div class="val amber">87.2%</div><div class="lbl">Linear Iters in DICPCG<br>(17,935 p vs 2,629 U iters)</div></div>
+      <div class="kpi"><div class="val">1.33×</div><div class="lbl">24→48 Core Scaling (66.7% eff.)</div></div>
     </div>
   </div>
   <div class="slide-footer"><span>Module 2: OpenFOAM Case Study</span><span>Slide 9 / 36</span></div>
 </section>
 
 <!-- SLIDE 10: FVM ANATOMY -->
-<section class="slide" data-notes="Explain the SIMPLE loop in simpleFoam: momentum predictor (U) + pressure Poisson equation (p) + flux correction. Point out LDU matrix structure.">
+<section class="slide" data-notes="Explain SIMPLE loop: smoothSolver takes 0-3 iters per velocity component, while DICPCG takes median 57.5-61.0 iters (up to 154) per step.">
   <div class="slide-header">
     <span class="module-pill of">Module 2 • OpenFOAM</span>
     <span class="stage-bar"><span class="stage-step on">1. Measure</span><span class="stage-step">2. Diagnose</span><span class="stage-step">3. Optimize</span><span class="stage-step">4. Verify</span></span>
@@ -529,12 +506,12 @@ Profiler:            NVIDIA Nsight Systems 2026.1.3 (nsys)</pre>
     <div class="card">
       <h3>SIMPLE Algorithm Loop</h3>
       <ul>
-        <li><strong>1. Momentum Predictor (<code>Ux, Uy, Uz</code>):</strong> Asymmetric sparse system solved cheaply with <code>smoothSolver</code> (1–2 iterations/step).</li>
-        <li><strong>2. Pressure Poisson (<code>p</code>):</strong> Symmetric positive-definite sparse matrix solved with <code>DICPCG</code> (<strong>45–68 iterations/step!</strong>).</li>
-        <li><strong>3. Face Flux Correction (<code>phi</code>):</strong> Updates face velocities to enforce continuity.</li>
+        <li><strong>1. Momentum Predictor (<code>Ux, Uy, Uz</code>):</strong> Asymmetric sparse system solved cheaply via <code>smoothSolver</code> (<strong>0–3 iters/step</strong>; 2,443–2,629 total over 300 steps).</li>
+        <li><strong>2. Pressure Poisson (<code>p</code>):</strong> Symmetric sparse system solved via <code>DICPCG</code> (<strong>median 58–61, max 136–154 iters/step!</strong>).</li>
+        <li><strong>3. Face Flux Correction (<code>phi</code>):</strong> Enforces mass continuity.</li>
       </ul>
-      <div class="card highlight-amber" style="margin-top:6px;">
-        <p><strong>Key Insight:</strong> Inside <code>DICPCG</code>, 90%+ of time is spent in <code>lduMatrix::Amul</code> (SpMV) + <code>MPI_Allreduce</code> (dot products).</p>
+      <div class="card highlight-amber" style="margin-top:4px;">
+        <p><strong>Key Insight:</strong> Pressure <code>DICPCG</code> accounts for <strong>87.1%–87.7% of all linear iterations</strong> (17,355–18,166 SpMVs + global <code>MPI_Allreduce</code> per 300-step run).</p>
       </div>
     </div>
     <div class="card">
@@ -554,8 +531,8 @@ for (label face = 0; face &lt; nFaces; ++face)
   <div class="slide-footer"><span>Module 2: OpenFOAM Case Study</span><span>Slide 10 / 36</span></div>
 </section>
 
-<!-- SLIDE 11: ITERATION 0 PROFILER LOG -->
-<section class="slide" data-notes="Walk through verbatim output from reference_results/openfoam/03_scotch_pinned_48c.log. Point out smoothSolver takes 2 iters while DICPCG takes 60-68 iters every step.">
+<!-- SLIDE 11: ITERATION 0 PROFILER LOG (VERBATIM) -->
+<section class="slide" data-notes="Verbatim excerpts from reference_results/openfoam/03_scotch_pinned_48c.log at Time=2 and Time=300, showing both DICPCG dominance and Step 4 continuity convergence.">
   <div class="slide-header">
     <span class="module-pill of">Module 2 • OpenFOAM</span>
     <span class="stage-bar"><span class="stage-step on">1. Measure (Baseline Log)</span><span class="stage-step">2. Diagnose</span></span>
@@ -563,36 +540,37 @@ for (label face = 0; face &lt; nFaces; ++face)
   <h2>Profiler Stage 1: What <code>log.simpleFoam</code> Immediately Exposes</h2>
   <div class="content grid-60-40">
     <div class="card">
-      <h3>Verbatim Solver Output (<code>rkcn051</code>, 48 MPI Ranks)</h3>
-      <pre class="prof amber">Host   : rkcn051   |   I/O : uncollated   |   nProcs : 48
-commsType : nonBlocking
+      <h3>Verbatim Solver Log (<code>03_scotch_pinned_48c.log</code>, <code>rkcn051</code>)</h3>
+      <pre class="prof amber">Host : rkcn051 | I/O : uncollated | nProcs : 48 | commsType : nonBlocking
 
 Time = 2
-smoothSolver:  Solving for Ux, Final residual = 0.0160, <span class="hl-green">No Iterations 2</span>
-smoothSolver:  Solving for Uy, Final residual = 0.0288, <span class="hl-green">No Iterations 2</span>
-smoothSolver:  Solving for Uz, Final residual = 0.0231, <span class="hl-green">No Iterations 2</span>
-DICPCG:        Solving for p,  Final residual = 0.0162, <span class="hl-rose">No Iterations 60</span>
-time step continuity errors : sum local = 0.000527, global = 6.85e-19
+smoothSolver:  Solving for Ux, Initial residual = 0.252346, Final = 0.0160382, <span class="hl-green">No Iterations 2</span>
+smoothSolver:  Solving for Uy, Initial residual = 0.313186, Final = 0.0288603, <span class="hl-green">No Iterations 2</span>
+smoothSolver:  Solving for Uz, Initial residual = 0.294977, Final = 0.023195,  <span class="hl-green">No Iterations 2</span>
+DICPCG:        Solving for p,  Initial residual = 0.348713, Final = 0.0162587, <span class="hl-rose">No Iterations 60</span>
+continuity errors : sum local = 0.000527492, global = 6.85885e-19, cumulative = 3.43684e-19
 ExecutionTime = 0.14 s  ClockTime = 0 s
-
-Time = 3
-smoothSolver:  Solving for Ux/Uy/Uz ... <span class="hl-green">No Iterations 2</span>
-DICPCG:        Solving for p,  Final residual = 0.0055, <span class="hl-rose">No Iterations 63</span></pre>
+...
+Time = 300
+smoothSolver:  Solving for Ux/Uy/Uz ... <span class="hl-green">No Iterations 3 / 3 / 3</span> (Final ~1.1e-5..5.5e-5)
+DICPCG:        Solving for p,  Initial residual = 0.000180, Final = 7.37333e-06, <span class="hl-rose">No Iterations 54</span>
+continuity errors : sum local = <span class="hl-green">5.52837e-07</span>, global = <span class="hl-green">2.60558e-18</span>
+ExecutionTime = 7.99 s  ClockTime = 8 s</pre>
     </div>
-    <div style="display:flex;flex-direction:column;gap:12px;">
+    <div style="display:flex;flex-direction:column;gap:10px;">
       <div class="card highlight-rose">
-        <h3>Immediate Bottleneck Diagnosis</h3>
+        <h3>300-Step Iteration Audit</h3>
         <ul>
-          <li>Velocity equations take only <strong>2 sweeps</strong> each.</li>
-          <li>Pressure <code>DICPCG</code> takes <strong>60–68 SpMV + global Allreduce iterations</strong> per timestep!</li>
+          <li><code>DICPCG</code> total: <strong>17,935 iters</strong> (median 60, max 136) = <strong>87.2%</strong> of solver work.</li>
+          <li><code>smoothSolver</code> total: <strong>2,629 iters</strong> across Ux+Uy+Uz.</li>
+          <li>Mass conservation verified: <code>sum local</code> drops 1000× to <code>5.53e-07</code>.</li>
         </ul>
       </div>
       <div class="card highlight-cyan">
-        <h3>Where to Profile Deeper</h3>
-        <pre class="prof">LC_ALL=C advisor --collect=survey \
+        <h3>Kernel-Level Roofline Command</h3>
+        <pre class="prof">LC_ALL=C advisor --collect=roofline \
   --project-dir=./adv_of -- \
   mpirun -np 48 simpleFoam -parallel</pre>
-        <p style="font-size:12.5px;">Confirms <code>lduMatrix::Amul</code> &amp; <code>DICPreconditioner</code> sit under the DRAM Roofline.</p>
       </div>
     </div>
   </div>
@@ -600,7 +578,7 @@ DICPCG:        Solving for p,  Final residual = 0.0055, <span class="hl-rose">No
 </section>
 
 <!-- SLIDE 12: BOTTLENECK 1 MEMORY BW -->
-<section class="slide" data-notes="Explain why adding cores on one socket saturates the 6 DDR4 channels per Xeon 6240R socket.">
+<section class="slide" data-notes="Explain why adding cores per socket saturates DRAM controllers.">
   <div class="slide-header">
     <span class="module-pill of">Module 2 • OpenFOAM</span>
     <span class="stage-bar"><span class="stage-step">1. Measure</span><span class="stage-step on">2. Diagnose (Memory Wall)</span></span>
@@ -610,36 +588,35 @@ DICPCG:        Solving for p,  Final residual = 0.0055, <span class="hl-rose">No
     <div class="card">
       <h3>Why More Cores ≠ Proportional Speedup</h3>
       <ul>
-        <li>Each <code>Xeon Gold 6240R</code> socket has <strong>24 cores sharing 6 DDR4 channels</strong> (~100–120 GB/s practical STREAM Triad per socket).</li>
-        <li>At ~10–12 active ranks per socket, SpMV already saturates all memory controllers.</li>
-        <li>Adding ranks 13–24 per socket shrinks L3 cache slice per rank and queues memory requests.</li>
+        <li>Each <code>Xeon Gold 6240R</code> socket has <strong>24 cores sharing 6 DDR4 channels</strong>.</li>
+        <li>At ~10–12 active ranks per socket, <code>DICPCG</code> SpMV already saturates every memory controller.</li>
+        <li>Ranks 13–24 per socket shrink L3 cache slice per rank (~1.5 MB/core) and stall waiting on DRAM reads.</li>
       </ul>
     </div>
     <div class="card highlight-amber">
-      <h3>How to Verify the Memory Wall</h3>
+      <h3>How to Prove the Memory Wall</h3>
       <ul>
-        <li>Run <strong>50% core subscription</strong> (<code>24 ranks</code>: 12 per NUMA socket) vs. <strong>100% subscription</strong> (<code>48 ranks</code>: 24 per NUMA socket).</li>
-        <li>Capture LLC miss rate &amp; DRAM bandwidth via VTune:</li>
+        <li>Run <strong>50% core subscription</strong> (<code>24 ranks</code>: 12 per NUMA socket) vs. <strong>100%</strong> (<code>48 ranks</code>: 24 per NUMA socket).</li>
+        <li>Profile LLC misses &amp; DRAM BW with VTune (when <code>perf_event_paranoid ≤ 1</code>):</li>
       </ul>
       <pre class="prof amber">vtune -collect memory-access -r vtune_of -- \
   mpirun -np 48 --bind-to core --map-by ppr:24:numa \
   simpleFoam -parallel</pre>
-      <p style="font-size:12.5px;"><em>Note:</em> Requires <code>perf_event_paranoid &lt;= 1</code> on compute nodes.</p>
     </div>
   </div>
   <div class="slide-footer"><span>Module 2: OpenFOAM Case Study</span><span>Slide 12 / 36</span></div>
 </section>
 
-<!-- SLIDE 13: PROFILER STAGE 1 (24 vs 48 CORES REAL DATA) -->
-<section class="slide" data-notes="Show the actual rkcn051 measurement: 24 cores = 10.66 s vs 48 cores = 7.99 s (1.33x speedup for 2x cores = 66.7% scaling efficiency).">
+<!-- SLIDE 13: PROFILER STAGE 2 (24 vs 48 CORES REAL DATA) -->
+<section class="slide" data-notes="Show the verbatim parse_times.py output from rkcn051, explain compute_simple_dims(48)->(4 4 3) 4.5% cell skew vs scotch, and define ms/iter (mean of 299 inter-step deltas).">
   <div class="slide-header">
     <span class="module-pill of">Module 2 • OpenFOAM</span>
     <span class="stage-bar"><span class="stage-step on">1. Measure (24c vs 48c)</span><span class="stage-step on">2. Diagnose</span></span>
   </div>
-  <h2>Cluster Evidence (<code>rkcn051</code>): 24 vs. 48 Cores Hits the DRAM Wall</h2>
+  <h2>Cluster Evidence (<code>rkcn051</code>): 24 vs. 48 Cores Exposes DRAM Wall</h2>
   <div class="content grid-60-40">
     <div class="card">
-      <h3>Live <code>parse_times.py</code> Output (300 Iterations, 314k Cells)</h3>
+      <h3>Live <code>parse_times.py</code> Output (300 Steps, 314,432 Cells)</h3>
       <pre class="prof amber">==========================================================================================
 OpenFOAM Execution Summary (rkcn051 — Dual Xeon Gold 6240R)
 ==========================================================================================
@@ -650,14 +627,14 @@ Run Label                        Ranks Iters   Exec(s)  Clock(s)  ms/iter  Speed
 <span class="hl-green">03_scotch_pinned_48c                48   300      7.99      8.00    26.32    0.95x      OK</span>
 <span class="hl-amber">04_scotch_pinned_24c_50pct          24   300     10.66     10.00    35.22    0.71x      OK</span>
 ==========================================================================================</pre>
-      <p style="font-size:13px;margin-top:4px;"><strong>24 → 48 pinned cores:</strong> <code>10.66 s → 7.99 s</code> = <strong>1.33× speedup</strong> for 2.00× cores (<strong>66.7% efficiency</strong>).</p>
+      <p style="font-size:12.5px;"><code>ms/iter</code> = mean of 299 inter-step deltas (excluding setup). <strong>24 → 48 pinned cores:</strong> <code>10.66 s → 7.99 s</code> = <strong>1.33× speedup</strong> (<strong>66.7% efficiency</strong>).</p>
     </div>
     <div class="card highlight-amber">
-      <h3>What This Teaches Students</h3>
+      <h3>Why <code>simple (4 4 3)</code> Beat <code>scotch</code> on a Cube</h3>
       <ul>
-        <li>When half the cores already saturate DRAM channels, <strong>double the ranks does not halve runtime</strong>.</li>
-        <li>Notice <code>01_simple_unpinned</code> (<code>7.58 s</code>) beat <code>scotch</code> here ONLY because a regular 68³ cube aligns perfectly with <code>simple (4×4×3)</code> Cartesian planes!</li>
-        <li>On real unstructured CAD meshes (e.g., <code>motorBike</code>), <code>simple</code> produces severe imbalance and <code>scotch</code> wins decisively.</li>
+        <li><code>run_local.sh</code> factors 48 ranks into <code>(4 4 3)</code> Cartesian planes on the <code>68³</code> box (4.5% cell skew, minimal axis-aligned faces) → <code>7.58 s</code>.</li>
+        <li>On unstructured CAD meshes (e.g. <code>motorBike</code>), Cartesian slicing creates severe imbalance where <code>scotch</code> wins decisively.</li>
+        <li>Notice <code>24c</code> delivers <strong>75.0% of 48c throughput</strong> with half the cores!</li>
       </ul>
     </div>
   </div>
@@ -665,7 +642,7 @@ Run Label                        Ranks Iters   Exec(s)  Clock(s)  ms/iter  Speed
 </section>
 
 <!-- SLIDE 14: DOMAIN DECOMPOSITION -->
-<section class="slide" data-notes="Compare simple, hierarchical, and scotch in decomposeParDict. Highlight surface-to-volume ratio of halo faces.">
+<section class="slide" data-notes="Compare simple, hierarchical, and scotch in decomposeParDict.">
   <div class="slide-header">
     <span class="module-pill of">Module 2 • OpenFOAM</span>
     <span class="stage-bar"><span class="stage-step">1. Measure</span><span class="stage-step">2. Diagnose</span><span class="stage-step on">3. Optimize (Decomp)</span></span>
@@ -678,7 +655,7 @@ Run Label                        Ranks Iters   Exec(s)  Clock(s)  ms/iter  Speed
 coeffs { n (4 4 3); }</pre>
       <ul>
         <li>Slices bounding box uniformly along X, Y, Z.</li>
-        <li>Fastest on Cartesian cubes; <strong>terrible</strong> cell imbalance on complex geometries.</li>
+        <li>Fast on regular hexahedral blocks; <strong>severe</strong> imbalance on curved/refined meshes.</li>
       </ul>
     </div>
     <div class="card">
@@ -690,16 +667,16 @@ coeffs {
 }</pre>
       <ul>
         <li>Recursive coordinate bisection weighted by cell count.</li>
-        <li>Balances cell count, still creates long thin slices if geometry curves.</li>
+        <li>Balances cells, still yields higher surface-to-volume halo faces on complex CAD.</li>
       </ul>
     </div>
     <div class="card highlight-emerald">
-      <h3><code>scotch</code> (Recommended)</h3>
+      <h3><code>scotch</code> (Production Default)</h3>
       <pre class="prof emerald">method  scotch;
 // Graph partitioning</pre>
       <ul>
-        <li>Minimizes <strong>edge cuts</strong> (inter-rank processor boundary faces) while balancing cells.</li>
-        <li>Shrinks MPI halo payload &amp; latency on unstructured meshes.</li>
+        <li>Minimizes <strong>edge cuts</strong> (inter-rank processor faces) while balancing cell counts.</li>
+        <li>Shrinks MPI halo bytes &amp; latency on unstructured meshes.</li>
       </ul>
     </div>
   </div>
@@ -707,7 +684,7 @@ coeffs {
 </section>
 
 <!-- SLIDE 15: DECOMPOSITION DIAGNOSTICS -->
-<section class="slide" data-notes="Show how to inspect processor patch faces in log.decomposePar to verify load balance and halo surface area.">
+<section class="slide" data-notes="Label expected decomposePar format clearly and report exact arithmetic for 314,432 cells across 48 subdomains.">
   <div class="slide-header">
     <span class="module-pill of">Module 2 • OpenFOAM</span>
     <span class="stage-bar"><span class="stage-step">2. Diagnose</span><span class="stage-step on">3. Optimize</span><span class="stage-step on">4. Verify (Halo)</span></span>
@@ -715,23 +692,24 @@ coeffs {
   <h2>Verifying Decomposition Quality in <code>log.decomposePar</code></h2>
   <div class="content grid-2">
     <div class="card">
-      <h3>Metrics Printed by <code>decomposePar</code></h3>
-      <pre class="prof">Processor 0..47 cell distribution:
-  Number of cells = 6550..6552  (max/min skew &lt; 0.1%)
-  Number of processor faces = ...
-  Max number of processor patches = ...</pre>
+      <h3>Expected <code>decomposePar</code> Diagnostic Checks</h3>
+      <pre class="prof"># Check in runs/&lt;case&gt;/log.decomposePar:
+Processor 0..47:
+  Number of cells          # target: <span class="hl-green">314,432 / 48 = 6,550.7</span>
+  Number of faces shared   # determines MPI halo payload
+  Processor patches        # neighbor rank degree</pre>
       <ul>
-        <li><strong>Check 1 — Cell Skew:</strong> Max cells / average cells should be <code>&lt; 1.05</code> (otherwise ranks idle at <code>MPI_Allreduce</code>).</li>
-        <li><strong>Check 2 — Processor Faces:</strong> Directly proportional to MPI halo volume sent every <code>DICPCG</code> iteration.</li>
+        <li><strong>Cell Skew Target:</strong> <code>max_cells / avg_cells &lt; 1.05</code> (simple <code>(4 4 3)</code> on <code>68³</code> = <code>6,358–6,647</code> = <code>4.5%</code> spread).</li>
+        <li><strong>Processor Faces:</strong> Proportional to MPI halo exchange every <code>DICPCG</code> iter (~18,000 times per 300 steps).</li>
       </ul>
     </div>
     <div class="card highlight-cyan">
-      <h3>Why Mesh Size Per Rank Matters</h3>
+      <h3>Why Cells-Per-Rank Matters</h3>
       <p>At 48 ranks on 314,432 cells:</p>
       <ul>
-        <li>Each rank owns only <strong>~6,550 cells</strong>.</li>
-        <li>Surface-to-volume ratio rises steeply below ~10k cells/rank — MPI halo + <code>Allreduce</code> latency begins competing with SpMV!</li>
-        <li>Rule of thumb for strong scaling: keep <strong>≥ 20k–50k cells/rank</strong> in production CFD.</li>
+        <li>Each rank owns only <strong>~6,551 cells</strong>.</li>
+        <li>Below ~10k cells/rank, surface-to-volume halo ratio and <code>MPI_Allreduce</code> latency compete with SpMV!</li>
+        <li><strong>Production rule:</strong> Target <strong>25k–50k cells/rank</strong> when strong-scaling large meshes.</li>
       </ul>
     </div>
   </div>
@@ -739,7 +717,7 @@ coeffs {
 </section>
 
 <!-- SLIDE 16: NUMA & CORE PINNING -->
-<section class="slide" data-notes="Explain dual-socket NUMA latency (2.1x cross-socket penalty measured on this hardware by hwloc!) and exact OpenMPI 5.0.10 flags.">
+<section class="slide" data-notes="Show exact hwloc NUMA latency matrix measured on this cluster and exact OpenMPI 5.0.10 flags from run_local.sh.">
   <div class="slide-header">
     <span class="module-pill of">Module 2 • OpenFOAM</span>
     <span class="stage-bar"><span class="stage-step">2. Diagnose</span><span class="stage-step on">3. Optimize (NUMA Pinning)</span></span>
@@ -747,26 +725,26 @@ coeffs {
   <h2>Bottleneck 3: Process Placement &amp; NUMA Pinning</h2>
   <div class="content grid-2">
     <div class="card">
-      <h3>Measured NUMA Penalty on This Cluster</h3>
-      <pre class="prof amber">Hardware topology (from GROMACS/hwloc on node):
-  Node 0: Cores  0-23 (99 GB DRAM)
-  Node 1: Cores 24-47 (101 GB DRAM)
+      <h3>Measured NUMA Penalty (<code>hwloc-2.13.0</code> on Cluster)</h3>
+      <pre class="prof amber">Numa nodes (verified in cluster md.log hwloc header):
+  Node 0 (99.9 GB):  Cores  0-23
+  Node 1 (101.5 GB): Cores 24-47
   Latency matrix:
            0     1
-     0  1.00  <span class="hl-rose">2.10</span>   &lt;-- Cross-socket QPI/UPI penalty!
+     0  1.00  <span class="hl-rose">2.10</span>   &lt;-- 2.1× cross-socket memory penalty!
      1  <span class="hl-rose">2.10</span>  1.00</pre>
-      <p>Unpinned MPI ranks (<code>--bind-to none</code>) risk OS thread migration across NUMA nodes, turning local DRAM reads into <strong>2.1× slower</strong> remote-socket hops.</p>
+      <p>Unpinned ranks (<code>--bind-to none</code>) risk OS thread migration across NUMA nodes, turning local DRAM reads into <strong>2.10× slower</strong> remote-socket hops.</p>
     </div>
     <div class="card highlight-emerald">
-      <h3>Exact OpenMPI 5.0.10 Pinning Flags</h3>
-      <pre class="prof emerald"># Unpinned (Bad baseline)
+      <h3>Exact OpenMPI 5.0.10 Flags (<code>run_local.sh</code>)</h3>
+      <pre class="prof emerald"># Unpinned baseline:
 mpirun -np 48 --bind-to none simpleFoam -parallel
 
-# Pinned &amp; NUMA-balanced (24 ranks/socket)
+# Pinned &amp; NUMA-balanced (24 ranks/socket):
 mpirun -np 48 <span class="hl-green">--bind-to core --map-by ppr:24:numa</span> \
   simpleFoam -parallel
 
-# 50% subscription (12 ranks/socket = 2x BW/rank!)
+# 50% core subscription (12 ranks/socket = 2x BW/rank):
 mpirun -np 24 <span class="hl-cyan">--bind-to core --map-by ppr:12:numa</span> \
   simpleFoam -parallel</pre>
     </div>
@@ -774,50 +752,25 @@ mpirun -np 24 <span class="hl-cyan">--bind-to core --map-by ppr:12:numa</span> \
   <div class="slide-footer"><span>Module 2: OpenFOAM Case Study</span><span>Slide 16 / 36</span></div>
 </section>
 
-<!-- SLIDE 17: PROFILER STAGE 3 OPENFOAM SUMMARY -->
-<section class="slide" data-notes="Display the exact SVG chart generated from rkcn051 and highlight the pinning win (8.35s -> 7.99s) and 50% core behavior.">
+<!-- SLIDE 17: PROFILER STAGE 3 OPENFOAM SUMMARY (300-DPI PNG) -->
+<section class="slide" data-notes="Display the 300-DPI chart generated from reference_results/openfoam/openfoam_summary.csv. Highlight 4.31% runtime reduction (1.045x) from pinning and 1.33x 24->48c saturation.">
   <div class="slide-header">
     <span class="module-pill of">Module 2 • OpenFOAM</span>
-    <span class="stage-bar"><span class="stage-step on">4. Verify (SVG Chart)</span></span>
+    <span class="stage-bar"><span class="stage-step on">4. Verify (300-DPI Chart)</span></span>
   </div>
   <h2>Profiler Stage 2: OpenFOAM Pinning &amp; Scaling Results (<code>rkcn051</code>)</h2>
-  <div class="content grid-60-40">
-    <div class="card">
-      <!-- Embedded actual data from reference_results/openfoam/openfoam_summary.csv -->
-      <svg viewBox="0 0 560 270" width="100%" height="100%">
-        <rect x="0" y="0" width="560" height="270" fill="#020617" rx="8"/>
-        <text x="280" y="24" fill="#f8fafc" font-size="13" font-weight="bold" text-anchor="middle">OpenFOAM Execution Time (s) — 300 Steps on rkcn051 (Lower is Better)</text>
-        <line x1="60" y1="210" x2="530" y2="210" stroke="#475569"/>
-        <!-- Bars: 7.58, 8.35, 7.99, 10.66 (max=12) -->
-        <rect x="90" y="109" width="75" height="101" fill="#38bdf8" rx="4"/>
-        <text x="127" y="102" fill="#38bdf8" font-size="12" font-weight="bold" text-anchor="middle">7.58s</text>
-        <text x="127" y="228" fill="#cbd5e1" font-size="11" text-anchor="middle">simple (48c)</text>
-        <text x="127" y="243" fill="#64748b" font-size="10" text-anchor="middle">24.82 ms/iter</text>
-
-        <rect x="200" y="99" width="75" height="111" fill="#fb7185" rx="4"/>
-        <text x="237" y="92" fill="#fb7185" font-size="12" font-weight="bold" text-anchor="middle">8.35s</text>
-        <text x="237" y="228" fill="#cbd5e1" font-size="11" text-anchor="middle">scotch unpin</text>
-        <text x="237" y="243" fill="#64748b" font-size="10" text-anchor="middle">27.36 ms/iter</text>
-
-        <rect x="310" y="103" width="75" height="107" fill="#34d399" rx="4"/>
-        <text x="347" y="96" fill="#34d399" font-size="12" font-weight="bold" text-anchor="middle">7.99s</text>
-        <text x="347" y="228" fill="#cbd5e1" font-size="11" text-anchor="middle">scotch pinned</text>
-        <text x="347" y="243" fill="#34d399" font-size="10" text-anchor="middle">26.32 ms/iter</text>
-
-        <rect x="420" y="68" width="75" height="142" fill="#fbbf24" rx="4"/>
-        <text x="457" y="61" fill="#fbbf24" font-size="12" font-weight="bold" text-anchor="middle">10.66s</text>
-        <text x="457" y="228" fill="#cbd5e1" font-size="11" text-anchor="middle">scotch 24c</text>
-        <text x="457" y="243" fill="#fbbf24" font-size="10" text-anchor="middle">50% cores</text>
-      </svg>
+  <div class="content grid-65-35">
+    <div class="chart-card">
+      <img src="assets/02_openfoam_scaling.png" alt="OpenFOAM 48c vs 24c scaling and pinning chart from rkcn051">
     </div>
-    <div style="display:flex;flex-direction:column;gap:12px;">
+    <div style="display:flex;flex-direction:column;gap:10px;">
       <div class="card highlight-emerald">
-        <h3>Pinning Effect (<code>scotch</code> 48c)</h3>
-        <p><code>8.35 s → 7.99 s</code> (<strong>4.5% faster</strong>) simply by adding <code>--bind-to core --map-by ppr:24:numa</code>—zero code changes.</p>
+        <h3>NUMA Pinning Win (<code>scotch</code> 48c)</h3>
+        <p><code>8.35 s → 7.99 s</code> (<strong>4.31% runtime reduction</strong> / <strong>1.045× faster</strong>) simply by adding <code>--bind-to core --map-by ppr:24:numa</code>.</p>
       </div>
       <div class="card highlight-amber">
-        <h3>Memory-Wall Takeaway</h3>
-        <p>24 pinned cores deliver <strong>75% of 48-core throughput</strong> because DRAM channels saturate before all 48 cores are needed.</p>
+        <h3>Memory-Wall Proof</h3>
+        <p>Scaling <code>24c → 48c</code> delivers <strong>1.33×</strong> vs. 2.00× ideal: half the cores already sustain <strong>75.0%</strong> of full-node throughput!</p>
       </div>
     </div>
   </div>
@@ -825,7 +778,7 @@ mpirun -np 24 <span class="hl-cyan">--bind-to core --map-by ppr:12:numa</span> \
 </section>
 
 <!-- SLIDE 18: LINEAR SOLVER & IO -->
-<section class="slide" data-notes="Show algorithmic tuning (GAMG vs PCG/DIC) and collated I/O for Lustre filesystems.">
+<section class="slide" data-notes="Show exact GAMG and collated I/O snippets from case_baseline/system/fvSolution and controlDict.">
   <div class="slide-header">
     <span class="module-pill of">Module 2 • OpenFOAM</span>
     <span class="stage-bar"><span class="stage-step on">3. Optimize (Solver &amp; I/O)</span></span>
@@ -834,7 +787,7 @@ mpirun -np 24 <span class="hl-cyan">--bind-to core --map-by ppr:12:numa</span> \
   <div class="content grid-2">
     <div class="card">
       <h3>Algorithmic Win: <code>PCG/DIC</code> → <code>GAMG</code></h3>
-      <pre class="prof emerald">// system/fvSolution — Geometric-Algebraic Multi-Grid
+      <pre class="prof emerald">// 01_openfoam_lab/case_baseline/system/fvSolution
 p
 {
     solver          <span class="hl-green">GAMG</span>;
@@ -842,19 +795,19 @@ p
     tolerance       1e-06;
     relTol          0.05;
 }</pre>
-      <p>Reduces pressure iterations from <strong>60+ SpMVs/step</strong> to a handful of coarse-grid V-cycles, cutting both memory traffic and global <code>MPI_Allreduce</code> barriers.</p>
+      <p>Cuts pressure iterations from ~<strong>60 SpMVs/step</strong> down to coarse-grid multigrid V-cycles, shrinking both memory traffic and global <code>Allreduce</code> barriers.</p>
     </div>
     <div class="card">
-      <h3>Compiler Flags &amp; Lustre I/O</h3>
-      <pre class="prof amber">// system/controlDict — avoid 1000s of processor*/ dirs
+      <h3>Lustre Parallel I/O &amp; Architecture Flags</h3>
+      <pre class="prof amber">// 01_openfoam_lab/case_baseline/system/controlDict
 OptimisationSwitches
 {
     fileHandler     <span class="hl-amber">collated</span>;
     maxThreadFileBufferSize 1e9;
 }</pre>
       <ul>
-        <li><strong>Uncollated I/O:</strong> 48–1000+ ranks creating separate files stalls Lustre MDS metadata servers.</li>
-        <li><strong>Compiler:</strong> Build OpenFOAM/user-libs with <code>-O3 -march=cascadelake</code> (not generic x86_64).</li>
+        <li><strong>Uncollated I/O:</strong> Hundreds of <code>processor*/</code> directories overwhelm Lustre MDS metadata servers.</li>
+        <li><strong>Compiler:</strong> Spack's <code>openfoam@2512</code> targets <code>linux-cascadelake</code>; compile custom <code>wmake</code> solvers with <code>-O3 -march=cascadelake</code>.</li>
       </ul>
     </div>
   </div>
@@ -862,7 +815,7 @@ OptimisationSwitches
 </section>
 
 <!-- SLIDE 19: OPENFOAM SCORECARD -->
-<section class="slide" data-notes="Summarize the iterative path for OpenFOAM.">
+<section class="slide" data-notes="Summarize all OpenFOAM iterations accurately, tagging Iter 3 as an optional unmeasured stretch exercise.">
   <div class="slide-header">
     <span class="module-pill of">Module 2 • OpenFOAM</span>
     <span class="stage-bar"><span class="stage-step on">4. Verify (Scorecard)</span></span>
@@ -872,21 +825,21 @@ OptimisationSwitches
     <table>
       <thead><tr><th>Stage</th><th>Observation / Profiler Evidence</th><th>Action Taken</th><th>Observed Outcome</th></tr></thead>
       <tbody>
-        <tr><td><strong>Iter 0: Baseline</strong></td><td><code>log.simpleFoam</code>: <code>DICPCG</code> takes 60–68 iters/step</td><td>Measure 48-core <code>simple</code> unpinned</td><td><code>7.58 s</code> (structured cube) / <code>8.35 s</code> (<code>scotch</code> unpinned)</td></tr>
-        <tr><td><strong>Iter 1: Memory Wall</strong></td><td><code>24c</code> vs <code>48c</code> sweep exposes DRAM saturation</td><td>Test 50% core subscription (24c)</td><td><code>10.66 s → 7.99 s</code> (only <strong>1.33×</strong> for 2× cores)</td></tr>
-        <tr class="win"><td><strong>Iter 2: NUMA Pinning</strong></td><td><code>hwloc</code> shows 2.1× cross-socket latency</td><td><code>--bind-to core --map-by ppr:24:numa</code></td><td><code>8.35 s → 7.99 s</code> (stable, repeatable runs)</td></tr>
-        <tr><td><strong>Iter 3: Solver &amp; I/O</strong></td><td>SpMV + Lustre metadata overhead</td><td>Switch <code>PCG/DIC → GAMG</code> + <code>collated</code></td><td>Fewer pressure iters &amp; single-file I/O</td></tr>
+        <tr><td><strong>Iter 0: Baseline</strong></td><td><code>log.simpleFoam</code>: <code>DICPCG</code> = 17,405–18,166 iters (87%)</td><td>Run 48c <code>simple (4 4 3)</code> vs <code>scotch</code> unpinned</td><td><code>7.58 s</code> (cube-aligned) / <code>8.35 s</code> (<code>scotch</code> unpinned)</td></tr>
+        <tr><td><strong>Iter 1: Memory Wall</strong></td><td><code>24c</code> vs <code>48c</code> sweep exposes DRAM saturation</td><td>Measure 50% core subscription (24c pinned)</td><td><code>10.66 s → 7.99 s</code> (<strong>1.33×</strong> for 2× cores; 66.7% eff.)</td></tr>
+        <tr class="win"><td><strong>Iter 2: NUMA Pinning</strong></td><td><code>hwloc</code> shows 2.10× cross-socket latency</td><td><code>--bind-to core --map-by ppr:24:numa</code></td><td><code>8.35 s → 7.99 s</code> (<strong>4.31%</strong> runtime cut, <code>5.53e-7</code> cont. err.)</td></tr>
+        <tr><td><strong>Iter 3: Solver &amp; I/O</strong> <em>(Stretch)</em></td><td>Optional lab exercise (unmeasured in ref. suite)</td><td>Switch <code>PCG/DIC → GAMG</code> + <code>collated</code></td><td>Algorithmic SpMV reduction &amp; single-file I/O</td></tr>
       </tbody>
     </table>
     <div class="card highlight-amber">
-      <p><strong>Remember:</strong> If your CFD solver is memory-bandwidth bound, buying higher-clocked CPUs with fewer memory channels won't help — look for <strong>high-bandwidth DDR5 / HBM nodes</strong> or algorithmic iteration reduction (<code>GAMG</code>).</p>
+      <p><strong>Key Engineering Principle:</strong> Once SpMV hits DRAM bandwidth saturation, scaling requires <strong>more memory channels (DDR5 / HBM nodes)</strong> or <strong>fewer solver iterations (<code>GAMG</code>)</strong>, not higher core counts.</p>
     </div>
   </div>
   <div class="slide-footer"><span>Module 2: OpenFOAM Case Study</span><span>Slide 19 / 36</span></div>
 </section>
 
 <!-- SLIDE 20: OPENFOAM TAKEAWAYS -->
-<section class="slide" data-notes="Wrap up OpenFOAM before pivoting to GROMACS.">
+<section class="slide" data-notes="Transition from OpenFOAM to GROMACS.">
   <div class="slide-header">
     <span class="module-pill of">Module 2 • OpenFOAM</span>
     <span class="stage-bar"><span class="stage-step on">Summary</span></span>
@@ -897,17 +850,17 @@ OptimisationSwitches
       <h3>Do This Every Run</h3>
       <ul>
         <li>Always use <code>--bind-to core</code> and balanced <code>--map-by ppr:X:numa</code>.</li>
-        <li>Use <code>scotch</code> for complex/unstructured meshes; keep <code>≥ 25k</code> cells/rank.</li>
+        <li>Use <code>scotch</code> for complex/unstructured CAD meshes; keep <code>≥ 25k</code> cells/rank.</li>
         <li>Inspect <code>No Iterations</code> in solver logs — tune <code>GAMG</code> before blaming MPI.</li>
         <li>Enable <code>fileHandler collated</code> when running &gt; 64 ranks on Lustre.</li>
       </ul>
     </div>
     <div class="card">
       <h3>Next: The Exact Opposite Workload</h3>
-      <p>Now let's switch to <strong>GROMACS 2026.1</strong>, where:</p>
+      <p>Now let's examine <strong>GROMACS 2026.1</strong>, where:</p>
       <ul>
-        <li>Cluster pair-lists keep data in registers/L1 cache.</li>
-        <li><strong>AVX-512 SIMD</strong>, <strong>hybrid MPI/OpenMP</strong>, <strong>PP/PME balance</strong>, and <strong>GPU residency</strong> unlock massive scaling!</li>
+        <li>Cluster pair-lists keep working sets inside registers/L1 cache.</li>
+        <li><strong><code>AVX_512</code> SIMD</strong>, <strong>MPI×OpenMP</strong>, <strong>PP/PME balance</strong>, and <strong>A100 GPU residency</strong> deliver order-of-magnitude speedups!</li>
       </ul>
     </div>
   </div>
@@ -923,11 +876,11 @@ OptimisationSwitches
   <div class="title-hero">
     <span class="module-pill gmx" style="width:fit-content">Case Study 2 • Molecular Dynamics</span>
     <h1>GROMACS Iterative Optimization</h1>
-    <p class="subtitle">From <code>md.log</code> wallcycle diagnosis and 48-core hybrid MPI/OpenMP tuning to fixing a CUDA 13.2 build mismatch and hitting <strong>337.22 ns/day</strong> on an NVIDIA A100.</p>
+    <p class="subtitle">From <code>md.log</code> wallcycle diagnosis and 48-core hybrid MPI/OpenMP tuning to resolving a CUDA 13.2 driver mismatch and achieving <strong>337.22 ns/day</strong> on an NVIDIA A100.</p>
     <div class="kpi-row">
-      <div class="kpi"><div class="val">98,319</div><div class="lbl">Atoms (Minimized SPC/E Water Box)</div></div>
+      <div class="kpi"><div class="val">98,319</div><div class="lbl">Atoms (SPC/E Water Box, 32,773 mols)</div></div>
       <div class="kpi"><div class="val">79.95</div><div class="lbl">Best 48-Core CPU (ns/day)</div></div>
-      <div class="kpi"><div class="val amber">50.91</div><div class="lbl">Misconfigured -npme 1 (ns/day)</div></div>
+      <div class="kpi"><div class="val rose">50.91</div><div class="lbl">Misconfigured -npme 1 (ns/day)</div></div>
       <div class="kpi"><div class="val emerald">337.22</div><div class="lbl">A100 GPU-Resident (ns/day)</div></div>
     </div>
   </div>
@@ -935,7 +888,7 @@ OptimisationSwitches
 </section>
 
 <!-- SLIDE 22: ANATOMY OF AN MD STEP -->
-<section class="slide" data-notes="Explain the 2 fs MD timestep: Short-range Verlet NxM pair-lists (PP), Bonded/SETTLE constraints, and Long-range 3D-FFT PME.">
+<section class="slide" data-notes="Use exact kernel cluster sizes verified from md.log: SIMD2xMM 4x8 on CPU AVX-512 and GPU 8x4 (super-cluster 2x2x2 / cluster 8) on A100.">
   <div class="slide-header">
     <span class="module-pill gmx">Module 3 • GROMACS</span>
     <span class="stage-bar"><span class="stage-step on">1. Measure</span><span class="stage-step">2. Diagnose</span><span class="stage-step">3. Optimize</span><span class="stage-step">4. Verify</span></span>
@@ -945,23 +898,23 @@ OptimisationSwitches
     <div class="card highlight-emerald">
       <h3>1. Short-Range Non-Bonded (PP)</h3>
       <ul>
-        <li>Cut-off electrostatics + Lennard-Jones within <code>1.0 nm</code>.</li>
-        <li><strong>NxM cluster pair-lists</strong> (4×4 CPU / 8×8 GPU) load atom tiles into SIMD/GPU registers.</li>
-        <li><strong>Compute-bound</strong> (~50–60% of CPU step).</li>
+        <li>Cut-off electrostatics + LJ within <code>1.0 nm</code>.</li>
+        <li><strong>Cluster pair-lists:</strong> <code>SIMD2xMM 4×8</code> on CPU AVX-512; <code>GPU 8×4</code> (super-cluster <code>2×2×2 / cluster 8</code>) on A100.</li>
+        <li><strong>Compute-bound</strong> (~49–59% of CPU step).</li>
       </ul>
     </div>
     <div class="card highlight-cyan">
       <h3>2. Long-Range PME (3D-FFT)</h3>
       <ul>
-        <li>Particle Mesh Ewald: Spread charges → 3D-FFT → Solve Poisson in k-space → Inverse FFT → Gather forces.</li>
-        <li>Requires <strong>all-to-all FFT communication</strong> (~30–40% of step).</li>
+        <li>Spread charges → <code>84×84×84</code> 3D-FFT → Solve Poisson → Inverse FFT → Gather forces.</li>
+        <li>Requires <strong>all-to-all FFT communication</strong> (~28–45% of CPU step).</li>
       </ul>
     </div>
     <div class="card">
-      <h3>3. Bonded, Update &amp; Constraints</h3>
+      <h3>3. Update &amp; Constraints</h3>
       <ul>
-        <li>SETTLE / LINCS constraints + Leap-frog integration.</li>
-        <li>Tiny FLOP cost, but if left on CPU during GPU runs, forces <strong>PCIe copies every 2 fs step!</strong></li>
+        <li>SETTLE water constraints + Leap-frog integration.</li>
+        <li>Tiny compute cost, but if kept on CPU during GPU runs, forces <strong>PCIe transfers every 2 fs step!</strong></li>
       </ul>
     </div>
   </div>
@@ -969,7 +922,7 @@ OptimisationSwitches
 </section>
 
 <!-- SLIDE 23: SIMD AVX2 VS AVX512 -->
-<section class="slide" data-notes="Show our real measurement on rkgpu002 CPU-only (8 cores): AVX2_256 = 19.63 ns/day vs AVX_512 = 22.22 ns/day (+13.2% purely from SIMD recompilation!).">
+<section class="slide" data-notes="Clarify that both numbers are measured on 8 cores of rkgpu002 (bare AVX2_256 gcc 11.5 = 19.63 vs bare AVX_512 gcc 13.4 = 22.22 ns/day; +13.2%).">
   <div class="slide-header">
     <span class="module-pill gmx">Module 3 • GROMACS</span>
     <span class="stage-bar"><span class="stage-step on">1. Measure</span><span class="stage-step on">3. Optimize (SIMD)</span></span>
@@ -977,28 +930,28 @@ OptimisationSwitches
   <h2>Bottleneck 1: Compute &amp; SIMD (<code>AVX2_256</code> vs. <code>AVX_512</code>)</h2>
   <div class="content grid-2">
     <div class="card">
-      <h3>Why Prebuilt Binaries Leave Performance Behind</h3>
-      <pre class="prof rose"># Prebuilt Spack gromacs@2026.1+cuda warning:
+      <h3>Compiler SIMD Check in <code>md.log</code></h3>
+      <pre class="prof rose"># Prebuilt Spack gromacs@2026.1+cuda log warning:
 Compiled SIMD is <span class="hl-rose">AVX2_256</span>, but CPU also supports <span class="hl-green">AVX_512</span>.
 
 # Custom build (env/build_gromacs_gpu.sh):
 -DGMX_SIMD=<span class="hl-green">AVX_512</span>  -march=skylake-avx512 -O3</pre>
-      <p>Cascade Lake Xeon Gold 6240R has <strong>2× 512-bit FMA units per core</strong> — <code>AVX2_256</code> leaves half of every core's vector lane width idle on CPU force kernels.</p>
+      <p>Each Xeon Gold 6240R core has <strong>2× 512-bit FMA units</strong> — <code>AVX2_256</code> leaves half of every vector unit idle during CPU force evaluation.</p>
     </div>
     <div class="card highlight-emerald">
-      <h3>Measured Impact (8 Cores CPU-Only, Same Node)</h3>
+      <h3>Measured Impact (8 Cores CPU-Only, <code>rkgpu002</code>)</h3>
       <div class="kpi-row" style="grid-template-columns:1fr 1fr;">
-        <div class="kpi"><div class="val amber">19.63</div><div class="lbl">AVX2_256 (ns/day)</div></div>
-        <div class="kpi"><div class="val emerald">22.22</div><div class="lbl">AVX_512 (ns/day)</div></div>
+        <div class="kpi"><div class="val amber">19.63</div><div class="lbl">AVX2_256 (ns/day)<br>gcc 11.5, 8.80 ms/step</div></div>
+        <div class="kpi"><div class="val emerald">22.22</div><div class="lbl">AVX_512 (ns/day)<br>gcc 13.4, 7.78 ms/step</div></div>
       </div>
-      <p style="margin-top:8px;"><strong>+13.2% speedup</strong> on identical 8 cores purely from compiling with <code>-DGMX_SIMD=AVX_512</code>!</p>
+      <p style="margin-top:8px;"><strong>+13.2% speedup</strong> on identical 8 cores purely from compiling with <code>-DGMX_SIMD=AVX_512</code> (and <code>21.45 ns/day</code> under <code>nsys</code> profiling on <code>rkgpu001</code>).</p>
     </div>
   </div>
   <div class="slide-footer"><span>Module 3: GROMACS Case Study</span><span>Slide 23 / 36</span></div>
 </section>
 
-<!-- SLIDE 24: READING MD.LOG WALLCYCLE -->
-<section class="slide" data-notes="Teach students to read the Real Cycle and Time Accounting table verbatim from reference_results/gromacs/01_48mpi_1omp.log.">
+<!-- SLIDE 24: READING MD.LOG WALLCYCLE (VERBATIM) -->
+<section class="slide" data-notes="Verbatim Real Cycle and Time Accounting table from 01_48mpi_1omp.log, including PME breakdown and Domain Decomposition stats.">
   <div class="slide-header">
     <span class="module-pill gmx">Module 3 • GROMACS</span>
     <span class="stage-bar"><span class="stage-step on">1. Measure (md.log Wallcycle)</span></span>
@@ -1006,10 +959,11 @@ Compiled SIMD is <span class="hl-rose">AVX2_256</span>, but CPU also supports <s
   <h2>Profiler Stage 1: Reading <code>md.log</code> Wallcycle Like a Pro</h2>
   <div class="content grid-60-40">
     <div class="card">
-      <h3>Verbatim Wallcycle Table (<code>rkcn055</code>, 48×1, 5000 Steps)</h3>
+      <h3>Verbatim Table (<code>01_48mpi_1omp.log</code>, <code>rkcn055</code>)</h3>
       <pre class="prof emerald">On 32 MPI ranks doing PP, and on 16 MPI ranks doing PME
  Activity:          Ranks Threads   Wall (s)   Giga-Cycles     %
 ------------------------------------------------------------------
+ Domain decomp.       32    1        0.150        11.481     0.9
  Neighbor search      32    1        0.617        47.271     3.8
  Comm. coord.         32    1        0.266        20.376     1.6
  <span class="hl-green">Force                32    1        7.902       605.369    48.7</span>
@@ -1017,24 +971,26 @@ Compiled SIMD is <span class="hl-rose">AVX2_256</span>, but CPU also supports <s
  <span class="hl-cyan">PME mesh *           16    1        9.175       351.450    28.3</span>
  <span class="hl-amber">PME wait for PP *                   1.633        62.537     5.0</span>
  <span class="hl-amber">Wait + Recv. PME F   32    1        0.512        39.264     3.2</span>
+ ... (NB buffer, Update 0.4%, Constraints 1.2%, Rest)
 ------------------------------------------------------------------
  Total                              10.809      1242.242   100.0
+PME breakdown: spread 5.7% | gather 8.4% | 3D-FFT 7.8% | Comm 2.4%
 Performance:  <span class="hl-green">79.946 ns/day</span>  |  2.161 ms/step</pre>
     </div>
-    <div style="display:flex;flex-direction:column;gap:12px;">
+    <div style="display:flex;flex-direction:column;gap:10px;">
       <div class="card highlight-emerald">
         <h3>Healthy Profile Indicators</h3>
         <ul>
-          <li><strong>Force + PME mesh = 77.0%</strong> (useful physics work!).</li>
-          <li><strong>Wait/Comm = 12.7%</strong> (modest across 48 ranks).</li>
-          <li>Notice GROMACS auto-split 48 ranks into <strong>32 PP + 16 PME</strong>!</li>
+          <li><strong>Force + PME mesh = 77.0%</strong> (compute dominated!).</li>
+          <li><strong>PME mesh/force load = 1.027</strong> (near-perfect PP/PME match across <code>32 PP + 16 PME</code>).</li>
+          <li>DD: <code>av. #atoms comm: 2 × 156,485.3</code>, imbalance <code>6.5%</code>.</li>
         </ul>
       </div>
       <div class="card">
-        <h3>Red Flags to Watch For</h3>
+        <h3>Diagnostic Thresholds</h3>
         <ul>
-          <li><code>Wait + Recv. PME F &gt; 20%</code> → PME ranks under-provisioned.</li>
-          <li><code>PME wait for PP &gt; 20%</code> → PP ranks overloaded (or GPU waiting!).</li>
+          <li><code>Wait + Recv. PME F &gt; 20%</code> → PME ranks starved.</li>
+          <li><code>PME wait for PP &gt; 20%</code> → PP overloaded (or CPU waiting on GPU).</li>
         </ul>
       </div>
     </div>
@@ -1043,7 +999,7 @@ Performance:  <span class="hl-green">79.946 ns/day</span>  |  2.161 ms/step</pre
 </section>
 
 <!-- SLIDE 25: HYBRID PARALLELISM -->
-<section class="slide" data-notes="Explain tradeoffs between pure MPI (48x1), hybrid (6x8), and pure OpenMP (1x48) on 48 cores.">
+<section class="slide" data-notes="Explain why 1x48 actually beat 6x8 on our 98k-atom box (zero PME MPI comm vs 17.4% PME redist+3DFFT comm in 6x8!) while 48x1 won overall.">
   <div class="slide-header">
     <span class="module-pill gmx">Module 3 • GROMACS</span>
     <span class="stage-bar"><span class="stage-step">1. Measure</span><span class="stage-step on">2. Diagnose (Hybrid)</span></span>
@@ -1053,57 +1009,53 @@ Performance:  <span class="hl-green">79.946 ns/day</span>  |  2.161 ms/step</pre
     <div class="card highlight-emerald">
       <h3>Pure MPI (<code>48 × 1</code>)</h3>
       <ul>
-        <li>Smallest spatial domains → highest L1 cache hit rate.</li>
-        <li>Allows GROMACS to dedicate <strong>separate PME ranks</strong> (32 PP + 16 PME).</li>
-        <li>Risk: At very small atom counts (&lt;500 atoms/rank), MPI halo overhead explodes.</li>
+        <li>32 PP + 16 separate PME ranks (~3,072 atoms/domain).</li>
+        <li>Shrinks 3D-FFT communicator to 16 ranks (<code>PME 3D-FFT Comm. = 2.4%</code>).</li>
+        <li>Best L1 cache locality → <strong>79.95 ns/day</strong>.</li>
       </ul>
     </div>
     <div class="card">
-      <h3>Hybrid (<code>6 × 8</code> / <code>8 × 6</code>)</h3>
+      <h3>Hybrid (<code>6 × 8</code>)</h3>
       <ul>
-        <li>Fewer MPI domains → smaller 3D-FFT all-to-all communicator.</li>
-        <li>8 OpenMP threads share one domain inside NUMA socket.</li>
-        <li>Risk: Needs careful thread-to-NUMA mapping (<code>PE=8</code>).</li>
+        <li>Launched via <code>gmx_mpi -ntomp 8 -pin on</code> (6 ranks share PP+PME).</li>
+        <li>All 6 ranks participate in 3D-FFT: <strong>17.4% lost to PME MPI comm</strong> (<code>redist X/F 9.9% + 3D-FFT Comm 7.5%</code>)!</li>
+        <li>Throughput drops to <strong>64.80 ns/day</strong>.</li>
       </ul>
     </div>
-    <div class="card">
+    <div class="card highlight-cyan">
       <h3>Pure OpenMP (<code>1 × 48</code>)</h3>
       <ul>
-        <li>Zero MPI halo communication (<code>Wait+Comm = 0.0%</code>!).</li>
-        <li>Risk: Spans both NUMA sockets (2.1× latency) + OpenMP barrier overhead on PME FFT.</li>
+        <li>Eliminates <strong>all</strong> MPI halo &amp; PME comm (<code>0.0%</code> wait, <code>0.0%</code> FFT comm!).</li>
+        <li>Despite 2.10× NUMA span, avoiding 17.4% PME MPI overhead beats <code>6×8</code> (<strong>72.92 vs. 64.80 ns/day</strong>)!</li>
       </ul>
     </div>
   </div>
   <div class="slide-footer"><span>Module 3: GROMACS Case Study</span><span>Slide 25 / 36</span></div>
 </section>
 
-<!-- SLIDE 26: PROFILER STAGE 2 (48c HYBRID SWEEP) -->
-<section class="slide" data-notes="Show the real rkcn055 48-core hybrid sweep parsed by parse_mdlog.py.">
+<!-- SLIDE 26: PROFILER STAGE 2 (48c HYBRID SWEEP PNG) -->
+<section class="slide" data-notes="Show the 300-DPI chart generated from reference_results/gromacs/gromacs_summary.csv highlighting 48x1 leading and -npme 1 Wait/Comm spike.">
   <div class="slide-header">
     <span class="module-pill gmx">Module 3 • GROMACS</span>
     <span class="stage-bar"><span class="stage-step on">1. Measure (48c Sweep)</span><span class="stage-step on">4. Verify</span></span>
   </div>
   <h2>Profiler Stage 2: 48-Core Hybrid Sweep on <code>rkcn055</code></h2>
-  <div class="content">
-    <pre class="prof emerald">================================================================================================
-GROMACS Performance &amp; Wallcycle Summary (rkcn055 — 98,319 atoms, 5000 steps, AVX_512)
-================================================================================================
-Run Label                     MPIxOMP GPU    ns/day  Wall(s)  Force% Wait/Comm%    PME%  Speedup
-------------------------------------------------------------------------------------------------
-<span class="hl-green">01_48mpi_1omp                    48x1   0     79.95    10.81   48.7%      12.7%   28.3%    1.00x</span>
-02_6mpi_8omp                      6x8   0     64.80    13.34   40.1%       2.9%   44.6%    0.81x
-03_1mpi_48omp                    1x48   0     72.92    11.85   46.6%       0.0%   38.1%    0.91x
-04_6mpi_8omp_dlb                  6x8   0     66.60    12.98   41.0%       3.0%   43.2%    0.83x
-<span class="hl-rose">05_6mpi_8omp_npme1                6x8   0     50.91    16.98   31.9%      40.1%   14.2%    0.64x</span>
-================================================================================================</pre>
-    <div class="grid-2">
+  <div class="content grid-65-35">
+    <div class="chart-card">
+      <img src="assets/03_gromacs_hybrid_wallcycle.png" alt="GROMACS 48-core hybrid throughput and stacked wallcycle breakdown">
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;">
       <div class="card highlight-emerald">
-        <h3>Why <code>48×1</code> Won Here (`79.95 ns/day`)</h3>
-        <p>With 98,319 atoms (~2,048 atoms/rank), 48 ranks still have plenty of work per domain, AND GROMACS splits <code>32 PP + 16 PME</code> so 16 PME ranks run a faster 3D-FFT than 6 ranks sharing an 84³ grid!</p>
+        <h3>Why <code>48×1</code> Leads (<code>79.95 ns/day</code>)</h3>
+        <p>With 98,319 atoms, 48 domains (~3,072 atoms/PP rank) fit L1/L2 cache cleanly while dedicated <code>16 PME</code> ranks keep FFT comm at just <code>2.4%</code>.</p>
       </div>
       <div class="card highlight-cyan">
-        <h3>Contrast vs. OpenFOAM</h3>
-        <p>On the exact same 48-core node, GROMACS achieved <strong>~3.6× scaling from 8 to 48 cores</strong> (`22.2 → 79.95 ns/day`) — zero memory wall!</p>
+        <h3>Why <code>1×48</code> Beats <code>6×8</code></h3>
+        <p><code>1×48</code> (<code>72.92</code>) beats <code>6×8</code> (<code>64.80</code>) by <strong>+12.5%</strong> by eliminating <code>17.4%</code> PME MPI redistribution &amp; FFT comm!</p>
+      </div>
+      <div class="card highlight-rose">
+        <h3><code>-npme 1</code> Bottleneck</h3>
+        <p>Forces <code>40.1%</code> Wait/Comm stall (<code>50.91 ns/day</code>).</p>
       </div>
     </div>
   </div>
@@ -1111,7 +1063,7 @@ Run Label                     MPIxOMP GPU    ns/day  Wall(s)  Force% Wait/Comm% 
 </section>
 
 <!-- SLIDE 27: PP/PME LOAD BALANCING -->
-<section class="slide" data-notes="Explain -dlb yes (Dynamic Load Balancing) and -npme tuning.">
+<section class="slide" data-notes="Clarify the exact -dlb auto vs -dlb yes log finding: -dlb auto only turned on at step 5000 (the final step!) in run 02, whereas -dlb yes ran from step 0 in run 04.">
   <div class="slide-header">
     <span class="module-pill gmx">Module 3 • GROMACS</span>
     <span class="stage-bar"><span class="stage-step">2. Diagnose</span><span class="stage-step on">3. Optimize (DLB &amp; NPME)</span></span>
@@ -1119,18 +1071,17 @@ Run Label                     MPIxOMP GPU    ns/day  Wall(s)  Force% Wait/Comm% 
   <h2>Bottleneck 3: Dynamic Load Balancing &amp; PP/PME Split</h2>
   <div class="content grid-2">
     <div class="card highlight-emerald">
-      <h3>Dynamic Load Balancing (<code>-dlb yes</code>)</h3>
+      <h3><code>-dlb auto</code> vs. <code>-dlb yes</code> (Observed in <code>md.log</code>)</h3>
       <ul>
-        <li>In inhomogeneous boxes (membranes, proteins in water), some spatial DD cells have denser pair-lists.</li>
-        <li><code>-dlb yes</code> resizes domain boundaries dynamically at runtime.</li>
-        <li>Even on homogeneous water (`6×8`), <code>-dlb yes</code> boosted throughput from <code>64.80 → 66.60 ns/day</code>.</li>
+        <li>In <code>02_6mpi_8omp.log</code> (<code>-dlb auto</code>), DLB only activated at <strong>step 5000</strong> (6.1% imbalance, <code>2.8%</code> time lost).</li>
+        <li>Forcing <code>-dlb yes</code> (<code>04_6mpi_8omp_dlb.log</code>) enabled DLB from step 0: imbalance dropped <strong>6.1% → 2.1%</strong> (1.0% wait), <code>PME redist. X/F</code> fell <code>9.9% → 7.9%</code>, and throughput rose <strong><code>64.80 → 66.60 ns/day</code></strong>.</li>
       </ul>
     </div>
     <div class="card highlight-amber">
       <h3>Manual PME Ranks (<code>-npme</code>)</h3>
       <ul>
-        <li><code>PME</code> 3D-FFT scales poorly across too many MPI ranks; separating dedicated PME ranks shrinks the FFT communicator.</li>
-        <li><strong>Critical trap:</strong> Setting <code>-npme</code> too small starves PME and forces all PP ranks to stall every step!</li>
+        <li>Separating dedicated PME ranks shrinks the 3D-FFT all-to-all communicator.</li>
+        <li><strong>Critical trap:</strong> Setting <code>-npme</code> too low starves PME and forces every PP rank to block in <code>Wait + Recv. PME F</code> on every single timestep!</li>
       </ul>
     </div>
   </div>
@@ -1138,16 +1089,16 @@ Run Label                     MPIxOMP GPU    ns/day  Wall(s)  Force% Wait/Comm% 
 </section>
 
 <!-- SLIDE 28: PROFILER STAGE 3 (-NPME 1 DISASTER) -->
-<section class="slide" data-notes="Show verbatim md.log warning and wallcycle table from reference_results/gromacs/05_6mpi_8omp_npme1.log.">
+<section class="slide" data-notes="Verbatim md.log diagnostic note and wallcycle table from 05_6mpi_8omp_npme1.log. Clarify Wait/Comm 40.1% = 34.8% + 2.8% + 2.5%.">
   <div class="slide-header">
     <span class="module-pill gmx">Module 3 • GROMACS</span>
     <span class="stage-bar"><span class="stage-step on">1. Measure (-npme 1)</span><span class="stage-step on">2. Diagnose Imbalance</span></span>
   </div>
-  <h2>Profiler Stage 3: Catching a PP/PME Bottleneck in <code>md.log</code></h2>
+  <h2>Profiler Stage 3: Catching a PP/PME Imbalance in <code>md.log</code></h2>
   <div class="content grid-60-40">
     <div class="card">
       <h3>Verbatim Profiler Output (<code>05_6mpi_8omp_npme1.log</code>)</h3>
-      <pre class="prof rose">Average PME mesh/force load: 1.919
+      <pre class="prof rose">Average PME mesh/force load: <span class="hl-rose">1.919</span>
 <span class="hl-rose">NOTE: 33.8 % performance was lost because the PME ranks
       had more work to do than the PP ranks.</span>
 
@@ -1156,18 +1107,20 @@ On 5 MPI ranks doing PP (8 OMP), and 1 MPI rank doing PME (8 OMP)
 ------------------------------------------------------
  Send X to PME          5     8        0.820      4.0
  Force                  5     8        6.492     31.9
- PME mesh *             1     8       14.420     14.2
+ Wait + Comm. F         5     8        0.573      2.8
+ PME mesh *             1     8       <span class="hl-amber">14.420</span>     14.2  (1/6 ranks)
+ PME wait for PP *                     2.524      2.5
  <span class="hl-rose">Wait + Recv. PME F     5     8        7.097     34.8</span>  &lt;-- PP Stalled!
 ------------------------------------------------------
  Total                                16.975    100.0
 Performance:  <span class="hl-rose">50.910 ns/day</span> (vs. 66.60 without -npme 1)</pre>
     </div>
     <div class="card highlight-rose">
-      <h3>How the Profiler Tells the Whole Story</h3>
+      <h3>Reading the Stalled Pipeline</h3>
       <ul>
-        <li>5 PP ranks finished forces in <strong>6.49 s</strong>, while 1 overloaded PME rank needed <strong>14.42 s</strong>!</li>
-        <li>All 5 PP ranks sat idle for <strong>7.10 s (<code>34.8%</code> in <code>Wait + Recv. PME F</code>)</strong>, wiping out <strong>33.8%</strong> of cluster performance.</li>
-        <li><strong>Fix:</strong> Increase <code>-npme</code> (e.g., 2 of 6, or 16 of 48) or let GROMACS auto-tune / offload PME to GPU!</li>
+        <li>1 overloaded PME rank took <strong>14.42 s</strong> wall time while 5 PP ranks needed only <strong>6.49 s</strong> for Force!</li>
+        <li>All 5 PP ranks idled for <strong>7.10 s (<code>34.8%</code>)</strong> in <code>Wait + Recv. PME F</code> (total Wait/Comm = <code>34.8 + 2.8 + 2.5 = 40.1%</code>).</li>
+        <li><strong>Fix:</strong> Match PP/PME ratio (load ≈ 1.0, e.g., <code>32 PP + 16 PME</code>) or offload PME to GPU!</li>
       </ul>
     </div>
   </div>
@@ -1175,7 +1128,7 @@ Performance:  <span class="hl-rose">50.910 ns/day</span> (vs. 66.60 without -npm
 </section>
 
 <!-- SLIDE 29: GPU ARCHITECTURE & BUILD LESSON -->
-<section class="slide" data-notes="Explain both GPU offload architecture (-nb gpu vs full GPU-resident) AND the real engineering lesson from building GROMACS 2026.1 for A100 on this cluster.">
+<section class="slide" data-notes="Cover GPU offload architecture AND the real engineering root-cause fixes on rkgpu002: CUDA 13.2 runtime alignment + gcc 13.4 AVX_512 + energy minimization.">
   <div class="slide-header">
     <span class="module-pill gmx">Module 3 • GROMACS</span>
     <span class="stage-bar"><span class="stage-step">2. Diagnose</span><span class="stage-step on">3. Optimize (GPU Offload)</span></span>
@@ -1183,29 +1136,29 @@ Performance:  <span class="hl-rose">50.910 ns/day</span> (vs. 66.60 without -npm
   <h2>Bottleneck 4: GPU Offloading &amp; Engineering the A100 Build</h2>
   <div class="content grid-2">
     <div class="card highlight-cyan">
-      <h3>Offload Modes: Why PCIe Transfers Kill Partial Offload</h3>
+      <h3>Why Full GPU Residency Matters</h3>
       <ul>
-        <li><strong><code>-nb gpu -pme cpu</code> (Partial):</strong> GPU computes short-range forces, then copies forces back to CPU every step for PME &amp; coordinate update → <strong>PCIe bottleneck</strong>.</li>
-        <li><strong><code>-nb gpu -pme gpu -update gpu</code> (GPU-Resident):</strong> Coordinates, NB forces, cuFFT PME, and SETTLE/Leap-frog stay in A100 HBM2e for 100 steps at a time!</li>
+        <li><strong><code>-nb gpu -pme cpu</code> (Partial):</strong> GPU computes short-range forces, then bounces coordinates/forces over PCIe every step for CPU PME.</li>
+        <li><strong><code>-nb gpu -pme gpu -update gpu</code> (GPU-Resident):</strong> Coordinates, NB 8×4 forces, cuFFT 84³ PME, SETTLE &amp; Leap-frog stay in A100 80GB HBM2e for <code>nstlist=100</code> steps!</li>
       </ul>
     </div>
     <div class="card highlight-emerald">
       <h3>Cluster Build Fix (<code>env/build_gromacs_gpu.sh</code>)</h3>
       <pre class="prof emerald"># Why prebuilt Spack gromacs+cuda stalled on rkgpu*:
-Driver = CUDA 13.2 (595.58) vs Spack CUDA 13.3 + AVX2_256
+Driver = CUDA 13.20 (595.58) vs Spack CUDA 13.3 + AVX2_256
 
-# Rebuilt for Maximum Performance:
--DGMX_GPU=CUDA  -DGMX_CUDA_TARGET_SM=<span class="hl-green">80</span>  (A100 SASS)
--DCUDAToolkit_ROOT=.../cuda/<span class="hl-green">13.2</span>  (matches Driver!)
--DGMX_SIMD=<span class="hl-green">AVX_512</span>  + <span class="hl-green">thread_mpi (gmx)</span></pre>
-      <p style="font-size:12.5px;">Also added 200-step minimization in <code>get_inputs.sh</code> after <code>gdb-oneapi</code> caught unminimized <code>NaN</code> casts (<code>0x80000000</code>) on step 100!</p>
+# Custom Maximum-Performance Build (gcc 13.4 + nvcc 13.2.78):
+-DGMX_GPU=CUDA  -DGMX_CUDA_TARGET_SM=<span class="hl-green">80</span>  (A100 native SASS)
+-DCUDAToolkit_ROOT=.../cuda/<span class="hl-green">13.2</span> + math_libs/13.2 (cuFFT)
+-DGMX_SIMD=<span class="hl-green">AVX_512</span>  + <span class="hl-green">thread_mpi (gmx)</span>  + -use_fast_math</pre>
+      <p style="font-size:12px;">Also added 200-step steepest-descent minimization to <code>get_inputs.sh</code> after <code>gdb-oneapi</code> caught <code>0x80000000</code> (<code>INT_MIN</code> from <code>NaN</code> coords) at step 100 on unrelaxed water boxes!</p>
     </div>
   </div>
   <div class="slide-footer"><span>Module 3: GROMACS Case Study</span><span>Slide 29 / 36</span></div>
 </section>
 
 <!-- SLIDE 30: PROFILER STAGE 4 (NSYS PARTIAL GPU) -->
-<section class="slide" data-notes="Show verbatim nsys stats and md.log from rkgpu001 for 07_a100_gpu_nb_only.log. Highlight 50,428 PCIe memcpy calls and 50.06s CPU PME bottleneck.">
+<section class="slide" data-notes="Verbatim nsys stats + md.log for 07_a100_gpu_nb_only. Note settleKernel/leapFrogKernel ran on GPU too because -update cpu wasn't set, yet coords/forces still bounced over PCIe every step for CPU PME (50.06s).">
   <div class="slide-header">
     <span class="module-pill gmx">Module 3 • GROMACS</span>
     <span class="stage-bar"><span class="stage-step on">1. Measure (nsys Partial GPU)</span><span class="stage-step on">2. Diagnose PCIe</span></span>
@@ -1220,6 +1173,7 @@ Driver = CUDA 13.2 (595.58) vs Spack CUDA 13.3 + AVX2_256
    <span class="hl-amber">84.4%</span>     19,800   245.4    nbnxn_kernel_ElecEwQSTab_..._F_cuda
     4.4%     19,800    12.8    settleKernel
     4.3%      9,800    25.0    nbnxn_kernel_prune_cuda
+    1.8%     18,001     5.8    leapFrogKernel
 
 ** CUDA GPU MemOps Summary (cuda_gpu_mem_time_sum):
  Time(%)  Total(s)   Count     Operation
@@ -1227,100 +1181,70 @@ Driver = CUDA 13.2 (595.58) vs Spack CUDA 13.3 + AVX2_256
    <span class="hl-rose">50.1%     2.25s   25,809    [CUDA memcpy Device-to-Host]</span>
    <span class="hl-rose">48.6%     2.18s   24,619    [CUDA memcpy Host-to-Device]</span></pre>
     </div>
-    <div style="display:flex;flex-direction:column;gap:12px;">
-      <div class="card highlight-rose">
-        <h3><code>md.log</code> Confirms Dual Bottleneck</h3>
-        <pre class="prof rose">PME mesh (CPU): <span class="hl-rose">50.057 s (87.1%)</span>
-Wall time:      57.463 s
-Performance:    <span class="hl-amber">60.15 ns/day</span> (2.80×)</pre>
-        <p>A100 finishes short-range forces in <strong>~5 s</strong> total, then sits idle while 8 CPU cores grind through 3D-FFT PME for <strong>50 s</strong> across <strong>50,428 PCIe copies</strong>!</p>
-      </div>
+    <div class="card highlight-rose">
+      <h3><code>md.log</code> Confirms PCIe + CPU PME Wall</h3>
+      <pre class="prof rose">PME mesh (CPU):   <span class="hl-rose">50.057 s (87.1%)</span>
+Wait state copy:   3.014 s ( 5.2%, 44,403 syncs)
+Wall time:        57.463 s
+Performance:      <span class="hl-amber">60.15 ns/day</span> (2.80×)</pre>
+      <p>GPU finishes non-bonded kernels in <strong>~5 s</strong> total, while 8 CPU cores spend <strong>50.06 s</strong> on CPU PME (overlapping GPU Force) across <strong>50,428 PCIe transfers (4.44 s)</strong>!</p>
     </div>
   </div>
   <div class="slide-footer"><span>Module 3: GROMACS Case Study</span><span>Slide 30 / 36</span></div>
 </section>
 
-<!-- SLIDE 31: PROFILER STAGE 5 (NSYS GPU-RESIDENT) -->
-<section class="slide" data-notes="Show verbatim nsys stats and md.log from rkgpu001 for 08_a100_gpu_resident.log. Highlight 4.5x fewer PCIe copies and 337.22 ns/day.">
+<!-- SLIDE 31: PROFILER STAGE 5 (NSYS GPU-RESIDENT + PHYSICS CHECK) -->
+<section class="slide" data-notes="Verbatim nsys stats for 08_a100_gpu_resident INCLUDING cuFFT c2r/r2c (25.5% total FFT), nstlist 11% next lever, AND Step 4 Physics Equivalence table!">
   <div class="slide-header">
     <span class="module-pill gmx">Module 3 • GROMACS</span>
-    <span class="stage-bar"><span class="stage-step on">3. Optimize (GPU-Resident)</span><span class="stage-step on">4. Verify (nsys)</span></span>
+    <span class="stage-bar"><span class="stage-step on">3. Optimize (GPU-Resident)</span><span class="stage-step on">4. Verify (nsys + Physics)</span></span>
   </div>
-  <h2>Profiler Stage 5: Full GPU-Resident (<code>-nb gpu -pme gpu -update gpu</code>)</h2>
+  <h2>Profiler Stage 5: Full GPU-Resident + Step 4 Physics Verification</h2>
   <div class="content grid-60-40">
     <div class="card">
-      <h3>Verbatim <code>nsys stats</code> Output (<code>rkgpu001</code>, 20k Steps)</h3>
+      <h3>Verbatim <code>nsys stats</code> (<code>rkgpu001</code>, 20k Steps, <code>337.22 ns/day</code>)</h3>
       <pre class="prof emerald">** CUDA GPU Kernel Summary (cuda_gpu_kern_sum):
- Time(%)  Instances  Avg(us)   Kernel Name
--------------------------------------------------------------------
-   <span class="hl-green">46.3%</span>     19,800   282.2    nbnxn_kernel_ElecEwQSTab_..._F_cuda
-   <span class="hl-cyan">19.0%</span>     80,004    28.7    regular_fft (cuFFT 84×84×84)
-    <span class="hl-cyan">9.0%</span>     20,001    54.1    pme_spline_and_spread_kernel
-    <span class="hl-cyan">5.0%</span>     19,800    30.6    pme_solve_kernel
-    <span class="hl-cyan">4.4%</span>     20,001    26.8    pme_gather_kernel
+   <span class="hl-green">46.3%</span>  19,800 inst  nbnxn_kernel_..._F_cuda (5.59 s)
+   <span class="hl-cyan">25.5%</span> 120,006 inst  regular_fft + c2r + r2c (cuFFT 84³, 3.08 s)
+   <span class="hl-cyan">18.4%</span>  59,802 inst  pme_spline_spread (9.0%) + solve (5.0%) + gather (4.4%)
 
-** CUDA GPU MemOps Summary (cuda_gpu_mem_time_sum):
- Time(%)  Total(s)   Count     Operation
--------------------------------------------------------------------
-   <span class="hl-green">46.2%     0.46s    6,411    [CUDA memcpy Device-to-Host]</span> (-4.0×!)
-   <span class="hl-green">25.8%     0.26s    4,830    [CUDA memcpy Host-to-Device]</span> (-5.1×!)</pre>
+** CUDA GPU MemOps Summary (PCIe Transfers Cut 4.49×!):
+   <span class="hl-green">46.2%  0.46s   6,411  [CUDA memcpy D2H]</span> (was 25,809 / 2.25s)
+   <span class="hl-green">25.8%  0.26s   4,830  [CUDA memcpy H2D]</span> (was 24,619 / 2.18s)</pre>
+      <p style="font-size:12px;">Next tuning clue in <code>md.log</code>: <code>11%</code> spent in pair search (<code>1.08 s</code>) → raise <code>nstlist</code> for further gain!</p>
     </div>
-    <div style="display:flex;flex-direction:column;gap:12px;">
-      <div class="card highlight-emerald">
-        <h3>Breakthrough Result</h3>
-        <div class="kpi-row" style="grid-template-columns:1fr 1fr;">
-          <div class="kpi"><div class="val emerald">337.22</div><div class="lbl">ns/day (10.25 s wall)</div></div>
-          <div class="kpi"><div class="val emerald">15.72×</div><div class="lbl">vs. 8 CPU cores</div></div>
-        </div>
-        <p style="margin-top:6px;">PCIe traffic dropped from <strong>50,428 copies (4.44 s)</strong> to <strong>11,241 copies (0.72 s)</strong>; CPU now spends <code>89.6%</code> in <code>PME wait for PP</code> (GPU-bound!).</p>
-      </div>
+    <div class="card highlight-emerald">
+      <h3>Step 4: Thermodynamic Equivalence (40 ps Avg)</h3>
+      <table>
+        <thead><tr><th>Metric</th><th>06 CPU</th><th>07 Partial</th><th>08 GPU-Res</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Temp (K)</strong></td><td>299.51</td><td>299.62</td><td>299.61</td></tr>
+          <tr><td><strong>Potential (MJ/mol)</strong></td><td>-1.5163</td><td>-1.5163</td><td>-1.5166</td></tr>
+          <tr><td><strong>Conserved (MJ/mol)</strong></td><td>-1.4392</td><td>-1.4397</td><td>-1.4397</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:12px;margin-top:4px;"><code>-use_fast_math</code> + full GPU residency matches CPU ensemble averages within <strong>&lt; 0.033%</strong> (drift ≤ <code>6.8e-4</code> kJ/mol/ps/atom).</p>
     </div>
   </div>
   <div class="slide-footer"><span>Module 3: GROMACS Case Study</span><span>Slide 31 / 36</span></div>
 </section>
 
-<!-- SLIDE 32: GROMACS TRAJECTORY CHART -->
-<section class="slide" data-notes="Visual summary comparing all GROMACS CPU and A100 GPU stages side by side.">
+<!-- SLIDE 32: GROMACS TRAJECTORY CHART (300-DPI PNG) -->
+<section class="slide" data-notes="Display the 300-DPI A100 progression + nsys PCIe reduction chart generated directly from reference_results/gromacs/.">
   <div class="slide-header">
     <span class="module-pill gmx">Module 3 • GROMACS</span>
     <span class="stage-bar"><span class="stage-step on">End-to-End Trajectory</span></span>
   </div>
-  <h2>GROMACS Iterative Trajectory: CPU Cores vs. A100 GPU</h2>
-  <div class="content grid-60-40">
-    <div class="card">
-      <svg viewBox="0 0 560 270" width="100%" height="100%">
-        <rect x="0" y="0" width="560" height="270" fill="#020617" rx="8"/>
-        <text x="280" y="24" fill="#f8fafc" font-size="13" font-weight="bold" text-anchor="middle">Measured Throughput (ns/day) — 98,319-Atom Water Box</text>
-        <line x1="55" y1="215" x2="530" y2="215" stroke="#475569"/>
-        <!-- Max 360 -> scale 170px -->
-        <rect x="75" y="205" width="60" height="10" fill="#64748b" rx="3"/>
-        <text x="105" y="198" fill="#cbd5e1" font-size="11" font-weight="bold" text-anchor="middle">21.5</text>
-        <text x="105" y="233" fill="#cbd5e1" font-size="10" text-anchor="middle">8c CPU</text>
-
-        <rect x="160" y="191" width="60" height="24" fill="#fb7185" rx="3"/>
-        <text x="190" y="184" fill="#fb7185" font-size="11" font-weight="bold" text-anchor="middle">50.9</text>
-        <text x="190" y="233" fill="#cbd5e1" font-size="10" text-anchor="middle">48c -npme 1</text>
-
-        <rect x="245" y="187" width="60" height="28" fill="#fbbf24" rx="3"/>
-        <text x="275" y="180" fill="#fbbf24" font-size="11" font-weight="bold" text-anchor="middle">60.1</text>
-        <text x="275" y="233" fill="#cbd5e1" font-size="10" text-anchor="middle">-nb gpu only</text>
-
-        <rect x="330" y="177" width="60" height="38" fill="#38bdf8" rx="3"/>
-        <text x="360" y="170" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="middle">79.9</text>
-        <text x="360" y="233" fill="#cbd5e1" font-size="10" text-anchor="middle">48c CPU (48×1)</text>
-
-        <rect x="425" y="56" width="75" height="159" fill="#34d399" rx="4"/>
-        <text x="462" y="48" fill="#34d399" font-size="13" font-weight="bold" text-anchor="middle">337.2</text>
-        <text x="462" y="233" fill="#34d399" font-size="11" font-weight="bold" text-anchor="middle">1× A100 Res.</text>
-        <text x="462" y="248" fill="#94a3b8" font-size="10" text-anchor="middle">(15.72× / 4.22× vs 48c)</text>
-      </svg>
+  <h2>GROMACS Iterative Trajectory: CPU Cores vs. A100 + <code>nsys</code></h2>
+  <div class="content grid-65-35">
+    <div class="chart-card">
+      <img src="assets/04_gromacs_a100_offload.png" alt="GROMACS A100 GPU progression and nsys PCIe transfer reduction chart">
     </div>
     <div class="card highlight-emerald">
-      <h3>Key Lessons</h3>
+      <h3>Key Takeaways</h3>
       <ul>
-        <li>Bad <code>-npme 1</code> on 48 cores (<code>50.9 ns/day</code>) is slower than 1× A100 partial offload (<code>60.1 ns/day</code>).</li>
-        <li><strong>Partial GPU offload</strong> is still slower than 48 tuned CPU cores (<code>60.1 vs. 79.9 ns/day</code>) due to CPU PME + PCIe copies!</li>
-        <li><strong>Full GPU residency</strong> eliminates the CPU/PCIe bottleneck and delivers <strong>4.22× more throughput than an entire 48-core CPU node</strong>.</li>
+        <li><strong>Partial GPU offload</strong> (<code>60.15 ns/day</code>) is <strong>slower than 48 tuned CPU cores</strong> (<code>79.95 ns/day</code>) due to 50,428 PCIe copies &amp; CPU PME!</li>
+        <li><strong>Full GPU residency</strong> on <code>rkgpu001</code> (<code>nsys</code>-profiled) hits <strong>337.22 ns/day</strong> (<strong>15.72×</strong> vs 8c CPU, <strong>4.22×</strong> vs 48c CPU) — and <strong>366.87 ns/day</strong> bare on <code>rkgpu002</code>!</li>
       </ul>
     </div>
   </div>
@@ -1328,7 +1252,7 @@ Performance:    <span class="hl-amber">60.15 ns/day</span> (2.80×)</pre>
 </section>
 
 <!-- SLIDE 33: LAB 1 GUIDE -->
-<section class="slide" data-notes="Brief hands-on instructions for Lab 1 (25 min).">
+<section class="slide" data-notes="Hands-on Lab 1 quickstart commands (25 min).">
   <div class="slide-header">
     <span class="module-pill lab">Module 4 • Hands-On Lab 1</span>
     <span class="stage-bar"><span class="stage-step on">OpenFOAM Lab (25 min)</span></span>
@@ -1344,7 +1268,7 @@ source env/setup_modules.sh
 # Interactive or SLURM 48-core sweep:
 cd 01_openfoam_lab
 ./scripts/run_local.sh --ranks 16 --end-time 100
-# Or full node:
+# Full node:
 RANKS=48 END_TIME=300 sbatch --ntasks-per-node=48 \
   scripts/submit_slurm.sh</pre>
     </div>
@@ -1355,7 +1279,7 @@ RANKS=48 END_TIME=300 sbatch --ntasks-per-node=48 \
   --plot runs/openfoam_speedup.svg</pre>
       <ul>
         <li>Compare <code>simple</code> vs <code>scotch</code> unpinned vs <code>scotch</code> pinned.</li>
-        <li>Measure <code>50%</code> vs <code>100%</code> core subscription saturation.</li>
+        <li>Measure <code>50%</code> vs <code>100%</code> core subscription DRAM saturation.</li>
         <li>Stretch: swap <code>PCG/DIC</code> → <code>GAMG</code> in <code>case_baseline/system/fvSolution</code>.</li>
       </ul>
     </div>
@@ -1364,7 +1288,7 @@ RANKS=48 END_TIME=300 sbatch --ntasks-per-node=48 \
 </section>
 
 <!-- SLIDE 34: LAB 2 GUIDE -->
-<section class="slide" data-notes="Brief hands-on instructions for Lab 2 (25 min).">
+<section class="slide" data-notes="Hands-on Lab 2 quickstart commands (25 min), including build_gromacs_gpu.sh and minimized get_inputs.sh.">
   <div class="slide-header">
     <span class="module-pill lab">Module 4 • Hands-On Lab 2</span>
     <span class="stage-bar"><span class="stage-step on">GROMACS Lab (25 min)</span></span>
@@ -1372,9 +1296,9 @@ RANKS=48 END_TIME=300 sbatch --ntasks-per-node=48 \
   <h2>Hands-On Lab 2: Hybrid Threading, PME &amp; A100 Offload</h2>
   <div class="content grid-2">
     <div class="card">
-      <h3>Step 1: Prepare Input &amp; CPU Hybrid Sweep</h3>
+      <h3>Step 1: Minimized Input &amp; CPU Hybrid Sweep</h3>
       <pre class="prof emerald">cd 02_gromacs_lab
-./inputs/get_inputs.sh   # offline minimized 98k-atom bench.tpr
+./inputs/get_inputs.sh   # 200-step EM + 98k-atom bench.tpr
 
 # CPU Sweep (16 or 48 cores):
 CORES=48 NSTEPS=5000 sbatch scripts/submit_slurm_cpu.sh
@@ -1385,11 +1309,12 @@ python3 scripts/parse_mdlog.py runs/*/md.log \
     </div>
     <div class="card highlight-emerald">
       <h3>Step 2: A100 GPU Offload + <code>nsys</code></h3>
-      <pre class="prof emerald"># Uses custom CUDA 13.2 + SM_80 + AVX_512 build:
+      <pre class="prof emerald"># Optional one-time build on login01 (CUDA 13.2 + SM_80):
+# ../env/build_gromacs_gpu.sh --jobs 24
+
 NTOMP=8 NSTEPS=20000 USE_NSYS=1 \
   sbatch scripts/submit_slurm_gpu.sh
 
-# Inspect timeline / kernel &amp; PCIe stats:
 nsys stats --report cuda_gpu_kern_sum,cuda_gpu_mem_time_sum \
   runs_gpu/03_gpu_resident/03_gpu_resident.nsys-rep</pre>
     </div>
@@ -1398,7 +1323,7 @@ nsys stats --report cuda_gpu_kern_sum,cuda_gpu_mem_time_sum \
 </section>
 
 <!-- SLIDE 35: CONTRASTING PLAYBOOK -->
-<section class="slide" data-notes="Side-by-side synthesis of both case studies.">
+<section class="slide" data-notes="Side-by-side synthesis comparing OpenFOAM and GROMACS iterative journeys.">
   <div class="slide-header">
     <span class="module-pill">Wrap-Up • Synthesis</span>
     <span class="stage-bar"><span class="stage-step on">Optimization Playbook</span></span>
@@ -1408,12 +1333,12 @@ nsys stats --report cuda_gpu_kern_sum,cuda_gpu_mem_time_sum \
     <table>
       <thead><tr><th>Dimension</th><th>OpenFOAM (Unstructured CFD)</th><th>GROMACS (Molecular Dynamics)</th></tr></thead>
       <tbody>
-        <tr><td><strong>Primary Bottleneck</strong></td><td>DRAM bandwidth &amp; indirect LDU indexing</td><td>Compute/SIMD density, FFT latency, PCIe transfers</td></tr>
-        <tr><td><strong>First Profiler Check</strong></td><td>Solver <code>No Iterations</code> + 50%/100% core sweep</td><td><code>md.log</code> Wallcycle (<code>Force%</code>, <code>PME%</code>, <code>Wait%</code>)</td></tr>
-        <tr><td><strong>Deep Profiler</strong></td><td>VTune <code>memory-access</code> / Advisor Roofline</td><td><code>nsys profile</code> kernel &amp; memcpy timeline</td></tr>
-        <tr><td><strong>Placement Strategy</strong></td><td><code>--bind-to core --map-by ppr:X:numa</code> + <code>scotch</code></td><td>Pure MPI (<code>48×1</code>) or hybrid + <code>-pin on -dlb yes</code></td></tr>
-        <tr><td><strong>Hardware / Algorithmic Fix</strong></td><td><code>GAMG</code> multigrid, <code>collated</code> I/O, high-BW memory</td><td><code>AVX_512</code>, balanced <code>-npme</code>, full GPU residency</td></tr>
-        <tr class="win"><td><strong>Cluster Headline</strong></td><td><strong>1.33×</strong> (24→48c saturation exposed)</td><td><strong>337.22 ns/day</strong> on 1× A100 (<strong>15.72×</strong> vs 8c CPU)</td></tr>
+        <tr><td><strong>Primary Bottleneck</strong></td><td>DRAM bandwidth &amp; indirect LDU indexing</td><td>Compute/SIMD density, FFT latency, PCIe copies</td></tr>
+        <tr><td><strong>First Profiler Check</strong></td><td><code>DICPCG No Iterations</code> (87%) + 50%/100% sweep</td><td><code>md.log</code> Wallcycle (<code>Force%</code>, <code>PME%</code>, <code>Wait%</code>)</td></tr>
+        <tr><td><strong>Deep Profiler</strong></td><td>VTune <code>memory-access</code> / Advisor Roofline</td><td><code>nsys profile</code> kernel &amp; H2D/D2H memcpy summary</td></tr>
+        <tr><td><strong>Placement Strategy</strong></td><td><code>--bind-to core --map-by ppr:X:numa</code> + <code>scotch</code></td><td><code>48×1</code> (<code>32 PP + 16 PME</code>) or hybrid + <code>-pin on -dlb yes</code></td></tr>
+        <tr><td><strong>Hardware / Algo Fix</strong></td><td><code>GAMG</code> multigrid, <code>collated</code> I/O, high-BW memory</td><td><code>AVX_512</code>, balanced <code>-npme</code>, GPU-resident CUDA 13.2</td></tr>
+        <tr class="win"><td><strong>Cluster Headline</strong></td><td><strong>1.33×</strong> (24→48c DRAM saturation exposed)</td><td><strong>337.22 ns/day</strong> on 1× A100 (<strong>15.72×</strong> vs 8c CPU)</td></tr>
       </tbody>
     </table>
   </div>
@@ -1421,15 +1346,15 @@ nsys stats --report cuda_gpu_kern_sum,cuda_gpu_mem_time_sum \
 </section>
 
 <!-- SLIDE 36: WRAP-UP & REPO -->
-<section class="slide" data-notes="Close with exact GitHub repository URL and verification commands.">
+<section class="slide" data-notes="Close with exact GitHub repository URL, PPTX/PDF/HTML formats, and verification commands.">
   <div class="slide-header">
     <span class="module-pill">Wrap-Up • Q&amp;A</span>
     <span class="stage-bar"><span class="stage-step on">Resources</span></span>
   </div>
   <div class="title-hero">
     <h1>Thank You &amp; Q&amp;A</h1>
-    <p class="subtitle">Reproduce every benchmark, profiler log, SVG chart, and custom A100 build directly from the companion GitHub repository:</p>
-    <div class="card highlight-cyan" style="max-width:780px;">
+    <p class="subtitle">Reproduce every benchmark, profiler log, 300-DPI chart, custom A100 build, and slide deck (HTML5, PPTX, PDF) from the companion repository:</p>
+    <div class="card highlight-cyan" style="max-width:820px;">
       <pre class="prof">git clone https://github.com/samcom12/iit-jammu-hpc-optimization.git
 cd iit-jammu-hpc-optimization
 python3 01_openfoam_lab/scripts/parse_times.py reference_results/openfoam/*.log
@@ -1437,10 +1362,10 @@ python3 02_gromacs_lab/scripts/parse_mdlog.py reference_results/gromacs/*.log
 python3 -m unittest discover -s tests -v</pre>
     </div>
     <div class="badge-strip">
-      <span class="badge">Print to 16:9 PDF: Ctrl+P / Cmd+P</span>
-      <span class="badge">Navigate: ← / → / Space</span>
-      <span class="badge">Overview Grid: G</span>
-      <span class="badge">Speaker Notes: N</span>
+      <span class="badge">HTML5 Deck: slides/HPC_Optimization_IIT_Jammu.html</span>
+      <span class="badge">PowerPoint: slides/HPC_Optimization_IIT_Jammu.pptx</span>
+      <span class="badge">Widescreen PDF: slides/HPC_Optimization_IIT_Jammu.pdf</span>
+      <span class="badge">Keys: ← / → | G (Grid) | N (Notes)</span>
     </div>
   </div>
   <div class="slide-footer"><span>IIT Jammu HPC Optimization Workshop • samcom12</span><span>Slide 36 / 36</span></div>
@@ -1488,11 +1413,7 @@ python3 -m unittest discover -s tests -v</pre>
     notesText.textContent = slides[idx].dataset.notes || 'No notes for this slide.';
     window.location.hash = `slide-${idx + 1}`;
   }
-
-  function go(n) {
-    idx = Math.max(0, Math.min(slides.length - 1, n));
-    render();
-  }
+  function go(n) { idx = Math.max(0, Math.min(slides.length - 1, n)); render(); }
   function nextSlide() { go(idx + 1); }
   function prevSlide() { go(idx - 1); }
   function toggleNotes() { notesDrawer.classList.toggle('open'); }
@@ -1510,7 +1431,6 @@ python3 -m unittest discover -s tests -v</pre>
       });
     }
   }
-
   document.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); nextSlide(); }
     else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
@@ -1520,7 +1440,6 @@ python3 -m unittest discover -s tests -v</pre>
     else if (e.key.toLowerCase() === 'g') { toggleOverview(); }
     else if (e.key === 'Escape') { overviewOverlay.classList.remove('open'); notesDrawer.classList.remove('open'); }
   });
-
   const m = window.location.hash.match(/^#slide-(\d+)$/);
   if (m) idx = Math.max(0, Math.min(slides.length - 1, parseInt(m[1], 10) - 1));
   render();

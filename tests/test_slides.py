@@ -1,11 +1,14 @@
-"""Sanity tests for slides/HPC_Optimization_IIT_Jammu.html."""
+"""Sanity tests for slides/HPC_Optimization_IIT_Jammu.{html,pptx,pdf} and assets."""
 
 import re
 import unittest
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-SLIDES_HTML = REPO_ROOT / "slides" / "HPC_Optimization_IIT_Jammu.html"
+SLIDES_DIR = REPO_ROOT / "slides"
+SLIDES_HTML = SLIDES_DIR / "HPC_Optimization_IIT_Jammu.html"
+SLIDES_PPTX = SLIDES_DIR / "HPC_Optimization_IIT_Jammu.pptx"
+SLIDES_PDF = SLIDES_DIR / "HPC_Optimization_IIT_Jammu.pdf"
 
 
 class TestSlidesDeck(unittest.TestCase):
@@ -14,7 +17,10 @@ class TestSlidesDeck(unittest.TestCase):
         slides = re.findall(r'<section class="slide[^"]*"', html)
         self.assertEqual(len(slides), 36)
 
-        # Verify key verbatim cluster profiler figures are embedded
+        # Ensure no raw markdown backticks remain inside slide HTML sections
+        body_section = html.split("<script>")[0]
+        self.assertNotIn("`", body_section)
+
         for expected in [
             "7.58",
             "8.35",
@@ -30,6 +36,20 @@ class TestSlidesDeck(unittest.TestCase):
             "DICPCG",
         ]:
             self.assertIn(expected, html, f"Missing expected benchmark figure: {expected}")
+
+    def test_pptx_pdf_and_charts_exist(self) -> None:
+        for asset in [
+            "01_roofline_contrast.png",
+            "02_openfoam_scaling.png",
+            "03_gromacs_hybrid_wallcycle.png",
+            "04_gromacs_a100_offload.png",
+        ]:
+            p = SLIDES_DIR / "assets" / asset
+            self.assertTrue(p.is_file() and p.stat().st_size > 10_000, f"Missing/empty chart: {p}")
+
+        self.assertTrue(SLIDES_PPTX.is_file() and SLIDES_PPTX.stat().st_size > 100_000)
+        self.assertTrue(SLIDES_PDF.is_file() and SLIDES_PDF.stat().st_size > 100_000)
+        self.assertTrue(SLIDES_PDF.read_bytes().startswith(b"%PDF-"))
 
 
 if __name__ == "__main__":
