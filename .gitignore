@@ -33,11 +33,12 @@ advisor_*/
 *.sqlite
 *.ncu-rep
 
-# Generated plots / CSV summaries (keep reference_results/ tracked)
+# Generated plots / CSV summaries (keep reference_results/ and slide chart assets tracked)
 *.png
 *.csv
 !reference_results/**/*.png
 !reference_results/**/*.csv
+!slides/assets/*.png
 
 # Python / OS / Editor
 __pycache__/
