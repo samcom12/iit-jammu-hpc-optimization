@@ -22,6 +22,9 @@ class TestSlidesDeck(unittest.TestCase):
         self.assertNotIn("`", body_section)
 
         for expected in [
+            "Samir Shaikh",
+            "Scientist, HPC-Tech Group, C-DAC Pune",
+            "samirs@cdac.in",
             "7.58",
             "8.35",
             "7.99",
