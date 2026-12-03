@@ -302,21 +302,36 @@
   </div>
   <h2>Why Naive Core Scaling Fails: Amdahl vs. Gustafson</h2>
   <div class="content grid-60-40">
-    <div class="card" style="padding:10px;">
-      <svg viewBox="0 0 520 265" width="100%" height="100%">
-        <rect x="0" y="0" width="520" height="265" fill="#020617" rx="8"/>
-        <line x1="55" y1="225" x2="455" y2="225" stroke="#475569" stroke-width="1.5"/>
-        <line x1="55" y1="25" x2="55" y2="225" stroke="#475569" stroke-width="1.5"/>
-        <text x="255" y="252" fill="#94a3b8" font-size="11" text-anchor="middle">CPU Cores / Ranks (N)</text>
-        <text x="18" y="130" fill="#94a3b8" font-size="11" text-anchor="middle" transform="rotate(-90 18,130)">Speedup</text>
-        <line x1="55" y1="225" x2="440" y2="35" stroke="#475569" stroke-dasharray="5,5" stroke-width="1.5"/>
-        <text x="380" y="46" fill="#94a3b8" font-size="10">Ideal Linear (Gustafson)</text>
-        <path d="M55,225 Q180,150 440,68" fill="none" stroke="#34d399" stroke-width="3"/>
-        <text x="305" y="96" fill="#34d399" font-size="11" font-weight="bold">Compute/SIMD Bound (GROMACS)</text>
-        <path d="M55,225 Q140,145 250,132 T440,126" fill="none" stroke="#fbbf24" stroke-width="3"/>
-        <text x="255" y="150" fill="#fbbf24" font-size="11" font-weight="bold">Memory-BW Saturated (OpenFOAM)</text>
-        <path d="M55,225 Q120,185 440,178" fill="none" stroke="#fb7185" stroke-width="2" stroke-dasharray="3,3"/>
-        <text x="245" y="196" fill="#fb7185" font-size="10">Amdahl (10% serial / sync = 10× ceiling)</text>
+    <div class="card chart-card" style="padding:10px;">
+      <svg viewBox="0 0 560 400" width="100%" height="100%">
+        <rect x="0" y="0" width="560" height="400" fill="#020617" rx="10"/>
+        <!-- Grid lines -->
+        <line x1="68" y1="275" x2="525" y2="275" stroke="#1e293b" stroke-width="1"/>
+        <line x1="68" y1="205" x2="525" y2="205" stroke="#1e293b" stroke-width="1"/>
+        <line x1="68" y1="135" x2="525" y2="135" stroke="#1e293b" stroke-width="1"/>
+        <line x1="68" y1="65"  x2="525" y2="65"  stroke="#1e293b" stroke-width="1"/>
+        <line x1="182" y1="36" x2="182" y2="345" stroke="#1e293b" stroke-width="1"/>
+        <line x1="296" y1="36" x2="296" y2="345" stroke="#1e293b" stroke-width="1"/>
+        <line x1="410" y1="36" x2="410" y2="345" stroke="#1e293b" stroke-width="1"/>
+        <!-- Axes -->
+        <line x1="68" y1="345" x2="525" y2="345" stroke="#64748b" stroke-width="2"/>
+        <line x1="68" y1="36"  x2="68"  y2="345" stroke="#64748b" stroke-width="2"/>
+        <text x="296" y="382" fill="#cbd5e1" font-size="15" font-weight="bold" text-anchor="middle">CPU Cores / MPI Ranks (N)</text>
+        <text x="24" y="190" fill="#cbd5e1" font-size="15" font-weight="bold" text-anchor="middle" transform="rotate(-90 24,190)">Parallel Speedup (×)</text>
+        <!-- Title inside plot -->
+        <text x="296" y="24" fill="#f1f5f9" font-size="15.5" font-weight="bold" text-anchor="middle">Strong vs. Weak Scaling Regimes</text>
+        <!-- Ideal linear -->
+        <line x1="68" y1="345" x2="510" y2="45" stroke="#94a3b8" stroke-dasharray="7,6" stroke-width="2.2"/>
+        <text x="498" y="64" fill="#cbd5e1" font-size="13.5" font-weight="bold" text-anchor="end">Ideal Linear (Gustafson)</text>
+        <!-- GROMACS compute/SIMD -->
+        <path d="M68,345 Q210,235 510,100" fill="none" stroke="#34d399" stroke-width="3.8"/>
+        <text x="505" y="138" fill="#34d399" font-size="14" font-weight="bold" text-anchor="end">Compute/SIMD Bound (GROMACS)</text>
+        <!-- OpenFOAM DRAM saturated -->
+        <path d="M68,345 Q170,220 295,198 T510,190" fill="none" stroke="#fbbf24" stroke-width="3.8"/>
+        <text x="505" y="218" fill="#fbbf24" font-size="14" font-weight="bold" text-anchor="end">Memory-BW Saturated (OpenFOAM)</text>
+        <!-- Amdahl 10% serial -->
+        <path d="M68,345 Q160,280 510,272" fill="none" stroke="#fb7185" stroke-width="2.8" stroke-dasharray="4,4"/>
+        <text x="505" y="298" fill="#fb7185" font-size="13.5" font-weight="bold" text-anchor="end">Amdahl (10% serial = 10× ceiling)</text>
       </svg>
     </div>
     <div style="display:flex;flex-direction:column;gap:10px;">
@@ -473,21 +488,21 @@ GROMACS : md.log Wallcycle + nsys profile</pre>
   <div class="content grid-2">
     <div class="card">
       <h3>CPU Compute Nodes (<code>cpu</code>: <code>rkcn051</code>, <code>rkcn055</code>)</h3>
-      <pre class="prof">Model name:          Intel(R) Xeon(R) Gold 6240R @ 2.40GHz
-Architecture:        Cascade Lake (AVX-512, 2× FMA units/core)
-Sockets × Cores:     2 × 24 = <span class="hl-cyan">48 Physical Cores</span> (HT off)
-NUMA Topology:       <span class="hl-amber">2 NUMA Nodes</span> (0-23 | 24-47, 2.10× latency)
-Caches:              L1 32 KiB | L2 1 MiB | L3 2× 35.75 MiB
-OpenFOAM Stack:      openfoam@2512 + openmpi@5.0.10 + scotch@7.0.14
-GROMACS CPU Stack:   gromacs@2026.1~cuda (AVX_512, FFTW 3.3.11)</pre>
+      <pre class="prof">CPU:      Intel Xeon Gold 6240R @ 2.40GHz
+Arch:     Cascade Lake (AVX-512, 2× FMA/core)
+Cores:    2 × 24 = <span class="hl-cyan">48 Physical Cores</span> (HT off)
+NUMA:     <span class="hl-amber">2 Nodes</span> (0-23 | 24-47, 2.10× penalty)
+Caches:   L1 32K | L2 1M | L3 2× 35.75 MiB
+OpenFOAM: openfoam@2512 + openmpi@5.0.10 + scotch
+GROMACS:  gromacs@2026.1~cuda (AVX_512, FFTW3)</pre>
     </div>
     <div class="card">
       <h3>GPU Compute Nodes (<code>gpu</code>: <code>rkgpu001</code>, <code>rkgpu002</code>)</h3>
-      <pre class="prof emerald">GPU Accelerator:     <span class="hl-green">NVIDIA A100 80GB PCIe</span> (cc 8.0 / SM_80, ECC)
-NVIDIA Driver:       595.58.03 (CUDA Driver 13.20)
-Custom GROMACS:      gromacs@2026.1 (CUDA 13.2 + cuFFT + SM_80 + AVX_512)
-Binaries Built:      <span class="hl-green">gmx</span> (thread_mpi) &amp; <span class="hl-green">gmx_mpi</span> (OpenMPI 4.1.8+cuda)
-Profiler:            NVIDIA Nsight Systems 2026.1.3 (nsys)</pre>
+      <pre class="prof emerald">GPU:      <span class="hl-green">NVIDIA A100 80GB PCIe</span> (SM_80, ECC)
+Driver:   595.58.03 (CUDA Driver 13.20)
+GROMACS:  2026.1 (CUDA 13.2 + cuFFT + AVX_512)
+Binaries: <span class="hl-green">gmx</span> (thread_mpi) &amp; <span class="hl-green">gmx_mpi</span> (OMPI 4.1.8)
+Profiler: NVIDIA Nsight Systems 2026.1.3 (nsys)</pre>
       <p style="font-size:12.5px;margin-top:4px;">See <code>docs/INSTALL_GROMACS_GPU.md</code> &amp; <code>env/build_gromacs_gpu.sh</code> for the CUDA 13.2 build workflow.</p>
     </div>
   </div>
@@ -560,20 +575,20 @@ for (label face = 0; face &lt; nFaces; ++face)
   <div class="content grid-60-40">
     <div class="card">
       <h3>Verbatim Solver Log (<code>03_scotch_pinned_48c.log</code>, <code>rkcn051</code>)</h3>
-      <pre class="prof amber">Host : rkcn051 | I/O : uncollated | nProcs : 48 | commsType : nonBlocking
+      <pre class="prof amber">Host : rkcn051 | I/O : uncollated | nProcs : 48 | nonBlocking
 
 Time = 2
-smoothSolver:  Solving for Ux, Initial residual = 0.252346, Final = 0.0160382, <span class="hl-green">No Iterations 2</span>
-smoothSolver:  Solving for Uy, Initial residual = 0.313186, Final = 0.0288603, <span class="hl-green">No Iterations 2</span>
-smoothSolver:  Solving for Uz, Initial residual = 0.294977, Final = 0.023195,  <span class="hl-green">No Iterations 2</span>
-DICPCG:        Solving for p,  Initial residual = 0.348713, Final = 0.0162587, <span class="hl-rose">No Iterations 60</span>
-continuity errors : sum local = 0.000527492, global = 6.85885e-19, cumulative = 3.43684e-19
+smoothSolver: Ux, Init = 0.2523, Final = 0.0160, <span class="hl-green">No Iterations 2</span>
+smoothSolver: Uy, Init = 0.3132, Final = 0.0289, <span class="hl-green">No Iterations 2</span>
+smoothSolver: Uz, Init = 0.2950, Final = 0.0232, <span class="hl-green">No Iterations 2</span>
+DICPCG:       p,  Init = 0.3487, Final = 0.0163, <span class="hl-rose">No Iterations 60</span>
+continuity errors: sum local = 5.27e-04, global = 6.86e-19
 ExecutionTime = 0.14 s  ClockTime = 0 s
 ...
 Time = 300
-smoothSolver:  Solving for Ux/Uy/Uz ... <span class="hl-green">No Iterations 3 / 3 / 3</span> (Final ~1.1e-5..5.5e-5)
-DICPCG:        Solving for p,  Initial residual = 0.000180, Final = 7.37333e-06, <span class="hl-rose">No Iterations 54</span>
-continuity errors : sum local = <span class="hl-green">5.52837e-07</span>, global = <span class="hl-green">2.60558e-18</span>
+smoothSolver: Ux/Uy/Uz ... <span class="hl-green">No Iterations 3 / 3 / 3</span> (Final ~1e-5)
+DICPCG:       p,  Init = 0.000180, Final = 7.37e-06, <span class="hl-rose">No Iterations 54</span>
+continuity errors: sum local = <span class="hl-green">5.52837e-07</span>, global = <span class="hl-green">2.60558e-18</span>
 ExecutionTime = 7.99 s  ClockTime = 8 s</pre>
     </div>
     <div style="display:flex;flex-direction:column;gap:10px;">
@@ -636,16 +651,16 @@ ExecutionTime = 7.99 s  ClockTime = 8 s</pre>
   <div class="content grid-60-40">
     <div class="card">
       <h3>Live <code>parse_times.py</code> Output (300 Steps, 314,432 Cells)</h3>
-      <pre class="prof amber">==========================================================================================
+      <pre class="prof amber">====================================================================
 OpenFOAM Execution Summary (rkcn051 — Dual Xeon Gold 6240R)
-==========================================================================================
-Run Label                        Ranks Iters   Exec(s)  Clock(s)  ms/iter  Speedup  Status
-------------------------------------------------------------------------------------------
-01_simple_unpinned                  48   300      7.58      8.00    24.82    1.00x      OK
-02_scotch_unpinned                  48   300      8.35      9.00    27.36    0.91x      OK
-<span class="hl-green">03_scotch_pinned_48c                48   300      7.99      8.00    26.32    0.95x      OK</span>
-<span class="hl-amber">04_scotch_pinned_24c_50pct          24   300     10.66     10.00    35.22    0.71x      OK</span>
-==========================================================================================</pre>
+====================================================================
+Run Label                  Ranks Iters Exec(s) Clock  ms/it Speedup
+--------------------------------------------------------------------
+01_simple_unpinned            48   300    7.58  8.00  24.82   1.00x
+02_scotch_unpinned            48   300    8.35  9.00  27.36   0.91x
+<span class="hl-green">03_scotch_pinned_48c          48   300    7.99  8.00  26.32   0.95x</span>
+<span class="hl-amber">04_scotch_pinned_24c_50pct    24   300   10.66 10.00  35.22   0.71x</span>
+====================================================================</pre>
       <p style="font-size:12.5px;"><code>ms/iter</code> = mean of 299 inter-step deltas (excluding setup). <strong>24 → 48 pinned cores:</strong> <code>10.66 s → 7.99 s</code> = <strong>1.33× speedup</strong> (<strong>66.7% efficiency</strong>).</p>
     </div>
     <div class="card highlight-amber">
@@ -1202,10 +1217,10 @@ Driver = CUDA 13.20 (595.58) vs Spack CUDA 13.3 + AVX2_256
     </div>
     <div class="card highlight-rose">
       <h3><code>md.log</code> Confirms PCIe + CPU PME Wall</h3>
-      <pre class="prof rose">PME mesh (CPU):   <span class="hl-rose">50.057 s (87.1%)</span>
-Wait state copy:   3.014 s ( 5.2%, 44,403 syncs)
-Wall time:        57.463 s
-Performance:      <span class="hl-amber">60.15 ns/day</span> (2.80×)</pre>
+      <pre class="prof rose">PME mesh (CPU): <span class="hl-rose">50.057 s (87.1%)</span>
+Wait copy:      3.014 s (5.2%, 44.4k syncs)
+Wall time:     57.463 s
+Performance:   <span class="hl-amber">60.15 ns/day</span> (2.80×)</pre>
       <p>GPU finishes non-bonded kernels in <strong>~5 s</strong> total, while 8 CPU cores spend <strong>50.06 s</strong> on CPU PME (overlapping GPU Force) across <strong>50,428 PCIe transfers (4.44 s)</strong>!</p>
     </div>
   </div>

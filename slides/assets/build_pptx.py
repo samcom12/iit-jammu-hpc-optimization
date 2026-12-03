@@ -692,7 +692,7 @@ def pre_accent_color(pre_node: Node) -> RGBColor:
 
 
 def fit_pre_font_size(
-    pre_node: Node, box_w: float, max_h: float, min_pt: float = 8.4, max_pt: float = 11.4
+    pre_node: Node, box_w: float, max_h: float, min_pt: float = 7.0, max_pt: float = 14.2
 ) -> Tuple[float, float]:
     """Compute monospace font size (pt) and rendered box height (in) for a <pre>."""
     txt = pre_node.plain_text().rstrip("\n")
@@ -700,16 +700,17 @@ def fit_pre_font_size(
     n_lines = len(lines)
     max_chars = max(len(l) for l in lines)
 
-    inner_w = max(1.0, box_w - 0.16)
-    pt = max_pt
+    inner_w = max(1.0, box_w - 0.18)
+    width_limited = max_pt
     if max_chars > 0:
-        width_limited = (inner_w * 72.0) / (max_chars * 0.602)
-        pt = min(pt, width_limited)
+        width_limited = (inner_w * 72.0) / (max_chars * 0.618)
 
     line_mult = 1.26
     height_limited = ((max_h - 0.24) * 72.0) / (n_lines * line_mult)
-    pt = min(pt, height_limited)
-    pt = max(min_pt, min(max_pt, pt))
+
+    pt = min(max_pt, width_limited, height_limited)
+    # Never let min_pt override width_limited (prevents horizontal overflow)
+    pt = max(min(min_pt, width_limited), min(pt, width_limited))
 
     needed_h = n_lines * (pt * line_mult / 72.0) + 0.26
     return round(pt, 2), min(max_h, max(0.50, needed_h))
@@ -926,19 +927,20 @@ def render_table(
 
 
 def estimate_card_natural_height(
-    card_node: Node, w: float, prose_pt: float = 13.6
+    card_node: Node, w: float, prose_pt: float = 14.8
 ) -> float:
     """Estimate natural height of a card and its children so columns distribute nicely."""
     inner_w = max(1.0, w - 0.36)
     total = 0.32  # top+bottom card padding
+    h3_pt = max(12.6, prose_pt * 0.94)
     children = card_node.child_elements()
     for idx, ch in enumerate(children):
         if idx > 0:
             total += 0.10
         if ch.tag == "h3":
-            runs = extract_runs(ch, ACCENT_CYAN, 12.2, bold=True)
-            lines = estimate_wrapped_lines(runs, inner_w, 12.2)
-            total += lines * (12.2 * 1.25 / 72.0) + 0.04
+            runs = extract_runs(ch, ACCENT_CYAN, h3_pt, bold=True)
+            lines = estimate_wrapped_lines(runs, inner_w, h3_pt)
+            total += lines * (h3_pt * 1.25 / 72.0) + 0.04
         elif ch.tag == "p":
             runs = extract_runs(ch, TEXT_BODY, prose_pt)
             lines = estimate_wrapped_lines(runs, inner_w, prose_pt)
@@ -947,19 +949,19 @@ def estimate_card_natural_height(
             for li in [x for x in ch.child_elements() if x.tag == "li"]:
                 runs = extract_runs(li, TEXT_BODY, prose_pt)
                 lines = estimate_wrapped_lines(runs, inner_w - 0.24, prose_pt)
-                total += lines * (prose_pt * 1.32 / 72.0) + 0.07
+                total += lines * (prose_pt * 1.32 / 72.0) + 0.08
         elif ch.tag == "pre":
-            _, pre_h = fit_pre_font_size(ch, inner_w, 4.5)
+            _, pre_h = fit_pre_font_size(ch, inner_w, 4.8)
             total += pre_h
         elif ch.tag == "div" and ch.has_class("card"):
             total += estimate_card_natural_height(ch, inner_w, prose_pt=prose_pt * 0.94)
         elif ch.tag == "div" and ch.has_class("kpi-row"):
             total += 1.25
         elif ch.tag == "table":
-            th, _ = estimate_table_height(ch, inner_w, body_pt=10.8)
+            th, _ = estimate_table_height(ch, inner_w, body_pt=12.4)
             total += th
         elif ch.tag in ("svg", "img"):
-            total += 3.8
+            total += 4.5
     return total
 
 
@@ -988,26 +990,19 @@ def render_chart_card(
     slides_dir: Path,
     tmp_dir: Path,
 ) -> None:
-    """Render a .chart-card or a .card wrapping an inline <svg>."""
+    """Render a .chart-card or a .card wrapping an inline <svg> using full box space."""
     svg_node = card_node.find_first("svg")
     img_node = card_node.find_first("img")
+    pad = 0.06
 
     if img_node is not None:
         src = img_node.attrs.get("src", "")
         img_path = (slides_dir / src).resolve()
-        with Image.open(img_path) as im:
-            iw, ih = im.size
-        pad = 0.12
-        scale = min((w - 2 * pad) / iw, (h - 2 * pad) / ih)
-        pw = iw * scale
-        ph = ih * scale
-        card_h = min(h, ph + 2 * pad)
-        card_y = y + (h - card_h) / 2.0
         shp = pptx_slide.shapes.add_shape(
-            MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x), Inches(card_y), Inches(w), Inches(card_h)
+            MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x), Inches(y), Inches(w), Inches(h)
         )
         set_shape_style(shp, fill_color=BG_NAVY, border_color=BORDER_SLATE, border_pt=1.0, corner_radius=0.04)
-        place_picture_fit(pptx_slide, img_path, x + pad, card_y + pad, w - 2 * pad, card_h - 2 * pad)
+        place_picture_fit(pptx_slide, img_path, x + pad, y + pad, w - 2 * pad, h - 2 * pad)
         return
 
     if svg_node is not None:
@@ -1019,20 +1014,33 @@ def render_chart_card(
         else:
             svg_xml = svg_xml.replace("<svg", '<svg font-family="DejaVu Sans"', 1)
         out_png = tmp_dir / "slide3_scaling_svg.png"
-        cairosvg.svg2png(bytestring=svg_xml.encode("utf-8"), write_to=str(out_png), output_width=1440, output_height=795)
-        with Image.open(out_png) as im:
-            iw, ih = im.size
-        pad = 0.12
-        scale = min((w - 2 * pad) / iw, (h - 2 * pad) / ih)
-        ph = ih * scale
-        card_h = min(h, ph + 2 * pad)
-        card_y = y + (h - card_h) / 2.0
+        cairosvg.svg2png(bytestring=svg_xml.encode("utf-8"), write_to=str(out_png), output_width=1680, output_height=1200)
         fill_col, bdr_col = classify_card(card_node)
         shp = pptx_slide.shapes.add_shape(
-            MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x), Inches(card_y), Inches(w), Inches(card_h)
+            MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x), Inches(y), Inches(w), Inches(h)
         )
         set_shape_style(shp, fill_color=fill_col, border_color=bdr_col, border_pt=1.0, corner_radius=0.04)
-        place_picture_fit(pptx_slide, out_png, x + pad, card_y + pad, w - 2 * pad, card_h - 2 * pad)
+        place_picture_fit(pptx_slide, out_png, x + pad, y + pad, w - 2 * pad, h - 2 * pad)
+
+
+def choose_prose_pt(card_node: Node, w: float, h: float, base_pt: float) -> float:
+    """Adaptively scale prose font UP to fill roomy cards or DOWN to prevent overflow."""
+    avail_h = max(0.3, h - 0.32)
+    pt = base_pt
+    nat_h = estimate_card_natural_height(card_node, w, prose_pt=pt)
+    if nat_h > h and pt > 10.8:
+        pt = max(10.8, pt * ((avail_h / max(0.5, nat_h - 0.30)) ** 0.55))
+        return round(pt, 2)
+
+    # Scale UP cleanly when card has generous spare height
+    for cand in (15.4, 16.0, 16.6, 17.2):
+        if cand <= pt:
+            continue
+        if estimate_card_natural_height(card_node, w, prose_pt=cand) <= h - 0.16:
+            pt = cand
+        else:
+            break
+    return round(pt, 2)
 
 
 def render_card(
@@ -1044,7 +1052,7 @@ def render_card(
     h: float,
     slides_dir: Path,
     tmp_dir: Path,
-    prose_pt: float = 13.6,
+    prose_pt: float = 14.8,
     border_pt: float = 1.0,
 ) -> None:
     """Render a styled card container and flow all child blocks cleanly inside it."""
@@ -1058,21 +1066,17 @@ def render_card(
     )
     set_shape_style(bg, fill_color=fill_col, border_color=bdr_col, border_pt=border_pt, corner_radius=0.04)
 
-    pad_x = 0.18
+    pad_x = 0.20
     pad_y = 0.16
     inner_x = x + pad_x
     inner_w = max(0.8, w - 2 * pad_x)
-    avail_h = max(0.3, h - 2 * pad_y)
 
-    # Auto-scale prose font smoothly if card height is tighter than natural height
-    nat_h = estimate_card_natural_height(card_node, w, prose_pt=prose_pt)
-    if nat_h > h and prose_pt > 10.6:
-        prose_pt = max(10.6, prose_pt * ((avail_h / max(0.5, nat_h - 0.30)) ** 0.55))
+    prose_pt = choose_prose_pt(card_node, w, h, prose_pt)
 
     cur_y = y + pad_y
     children = card_node.child_elements()
-    gap = 0.10
-    h3_pt = 12.2 if prose_pt >= 12.0 else 11.4
+    gap = 0.12
+    h3_pt = max(12.8, min(15.6, prose_pt * 0.94))
 
     for idx, ch in enumerate(children):
         rem_h = (y + h - pad_y) - cur_y
@@ -1082,7 +1086,7 @@ def render_card(
         if ch.tag == "h3":
             runs = extract_runs(ch, ACCENT_CYAN, h3_pt, bold=True)
             lines = estimate_wrapped_lines(runs, inner_w, h3_pt)
-            bh = min(rem_h, lines * (h3_pt * 1.25 / 72.0) + 0.04)
+            bh = min(rem_h, lines * (h3_pt * 1.25 / 72.0) + 0.05)
             tb = pptx_slide.shapes.add_textbox(Inches(inner_x), Inches(cur_y), Inches(inner_w), Inches(bh))
             tf = tb.text_frame
             tf.word_wrap = True
@@ -1096,7 +1100,7 @@ def render_card(
             m_fs = re.search(r"font-size\s*:\s*([0-9.]+)px", st)
             if m_fs:
                 px_val = float(m_fs.group(1))
-                p_pt = max(10.6, min(16.0, px_val * 0.90))
+                p_pt = max(max(12.2, prose_pt * 0.86), min(17.5, px_val * 0.95))
             runs = extract_runs(ch, TEXT_BODY, p_pt)
             lines = estimate_wrapped_lines(runs, inner_w, p_pt)
             est_bh = lines * (p_pt * 1.36 / 72.0) + 0.08
@@ -1121,9 +1125,9 @@ def render_card(
                 for li in lis
             )
             has_after = idx < len(children) - 1
-            budget_h = rem_h * (0.74 if has_after else 1.0)
-            if est_ul_h > budget_h and ul_pt > 10.2:
-                ul_pt = max(10.2, ul_pt * (budget_h / est_ul_h) ** 0.72)
+            budget_h = rem_h * (0.76 if has_after else 1.0)
+            if est_ul_h > budget_h and ul_pt > 10.6:
+                ul_pt = max(10.6, ul_pt * (budget_h / est_ul_h) ** 0.72)
                 est_ul_h = sum(
                     estimate_wrapped_lines(extract_runs(li, TEXT_BODY, ul_pt), inner_w - 0.24, ul_pt)
                     * (ul_pt * 1.34 / 72.0) + 0.07
@@ -1138,10 +1142,10 @@ def render_card(
             tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = Inches(0)
             for li_i, li in enumerate(lis):
                 p = tf.paragraphs[0] if li_i == 0 else tf.add_paragraph()
-                p.space_after = Pt(6)
+                p.space_after = Pt(7)
                 set_bullet_xml(p, bullet_color=bdr_col if bdr_col != BORDER_SLATE else ACCENT_CYAN)
                 runs = extract_runs(li, TEXT_BODY, ul_pt)
-                add_runs_to_paragraph(p, runs, line_spacing=1.26)
+                add_runs_to_paragraph(p, runs, line_spacing=1.28)
             cur_y += bh + gap
 
         elif ch.tag == "pre":
@@ -1149,10 +1153,10 @@ def render_card(
             reserve = 0.0
             for tr in trailing:
                 if tr.tag == "p":
-                    reserve += 0.65
+                    reserve += 0.72
                 elif tr.tag == "ul":
-                    reserve += 1.15
-            pre_budget = max(0.60, rem_h - reserve)
+                    reserve += 1.25
+            pre_budget = max(0.65, rem_h - reserve)
             pre_pt, pre_h = fit_pre_font_size(ch, inner_w, pre_budget)
             render_pre_block(pptx_slide, ch, inner_x, cur_y, inner_w, pre_h, pre_pt)
             cur_y += pre_h + gap
@@ -1168,8 +1172,8 @@ def render_card(
             cur_y += kh + gap
 
         elif ch.tag == "table":
-            trailing_h = 0.65 if idx < len(children) - 1 else 0.0
-            th = render_table(pptx_slide, ch, inner_x, cur_y, inner_w, max(0.9, rem_h - trailing_h), body_pt=10.8)
+            trailing_h = 0.70 if idx < len(children) - 1 else 0.0
+            th = render_table(pptx_slide, ch, inner_x, cur_y, inner_w, max(1.0, rem_h - trailing_h), body_pt=12.6)
             cur_y += th + gap
 
 
@@ -1256,14 +1260,23 @@ def render_hero_slide(
                 estimate_card_natural_height(col, usable_w * r)
                 for col, r in zip(cols, r2)
             ]
-            block_hs.append(max(2.15, min(2.90, max(nat_hs) + 0.24)))
-            block_gaps.append(0.22)
+            block_hs.append(max(2.40, min(3.30, max(nat_hs) + 0.30)))
+            block_gaps.append(0.18)
         elif ch.tag == "div" and ch.has_class("card"):
             cw = min(w, 9.8)
             block_hs.append(max(1.20, estimate_card_natural_height(ch, cw)))
             block_gaps.append(0.20)
         elif ch.tag == "div" and ch.has_class("badge-strip"):
-            block_hs.append(0.36)
+            badges = [b for b in ch.child_elements() if b.has_class("badge")]
+            bx, rows_cnt = 0.0, 1
+            for b in badges:
+                txt = b.plain_text().strip()
+                est_bw = max(0.85, len(txt) * (10.8 * 0.54 / 72.0) + 0.34)
+                if bx > 0 and bx + est_bw > w:
+                    rows_cnt += 1
+                    bx = 0.0
+                bx += est_bw + 0.14
+            block_hs.append(rows_cnt * 0.44 + max(0, rows_cnt - 1) * 0.08)
             block_gaps.append(0.0)
         else:
             block_hs.append(0.4)
@@ -1370,20 +1383,21 @@ def render_hero_slide(
         elif ch.tag == "div" and ch.has_class("badge-strip"):
             badges = [b for b in ch.child_elements() if b.has_class("badge")]
             bx = x
-            by = min(cur_y, 6.45)
+            by = min(cur_y, 6.45 if len(badges) <= 4 and bh <= 0.50 else 5.95)
+            badge_pt = 10.8
             for b in badges:
                 txt = b.plain_text().strip()
-                est_bw = max(0.75, len(txt) * (9.4 * 0.54 / 72.0) + 0.30)
+                est_bw = max(0.85, len(txt) * (badge_pt * 0.54 / 72.0) + 0.34)
                 if bx > x and bx + est_bw > x + w:
                     bx = x
-                    by += 0.42
+                    by += 0.50
                 bw = add_pill_shape(
-                    pptx_slide, txt, bx, by, 0.34,
+                    pptx_slide, txt, bx, by, 0.42,
                     SURFACE2, BORDER_SLATE, TEXT_TABLE,
-                    font_pt=9.4, bold=True, radius=0.18
+                    font_pt=badge_pt, bold=True, radius=0.18
                 )
-                bx += bw + 0.12
-            cur_y = by + 0.44
+                bx += bw + 0.14
+            cur_y = by + 0.48
 
 
 def grid_column_ratios(content_node: Node) -> Optional[List[float]]:
@@ -1393,16 +1407,13 @@ def grid_column_ratios(content_node: Node) -> Optional[List[float]]:
     if content_node.has_class("grid-3"):
         return [1.0 / 3.0, 1.0 / 3.0, 1.0 / 3.0]
     if content_node.has_class("grid-60-40"):
-        # Give slightly wider left column when a wide verbatim profiler table is present
         pre = content_node.find_first("pre")
-        max_c = 0
-        if pre:
-            max_c = max((len(l) for l in pre.plain_text().splitlines()), default=0)
-        if max_c >= 88:
-            return [0.648, 0.352]
-        return [0.585, 0.415]
+        max_c = max((len(l) for l in pre.plain_text().splitlines()), default=0) if pre else 0
+        if content_node.find_first("svg") is not None or max_c >= 66:
+            return [0.635, 0.365]
+        return [0.60, 0.40]
     if content_node.has_class("grid-65-35"):
-        return [0.61, 0.39]
+        return [0.65, 0.35]
     return None
 
 
@@ -1418,7 +1429,7 @@ def render_grid(
     tmp_dir: Path,
     tight_height: bool = False,
 ) -> None:
-    """Render a 1-row or multi-row grid without stretching cards into tall empty voids."""
+    """Render a 1-row or multi-row grid utilizing full available slide height."""
     cols = grid_node.child_elements()
     n_cols = len(ratios)
     n_rows = max(1, math.ceil(len(cols) / n_cols))
@@ -1428,27 +1439,8 @@ def render_grid(
     col_widths = [usable_w * r for r in ratios]
 
     if n_rows == 1 and not tight_height:
-        has_figure = any(
-            col.has_class("chart-card") or col.find_first("svg") is not None or col.find_first("img") is not None
-            for col in cols
-        )
-        col_nats: List[float] = []
-        for ci, col in enumerate(cols[:n_cols]):
-            cw = col_widths[ci]
-            if col.has_class("card"):
-                col_nats.append(estimate_card_natural_height(col, cw))
-            else:
-                cards = [c for c in col.child_elements() if c.has_class("card")]
-                if cards:
-                    col_nats.append(sum(estimate_card_natural_height(c, cw) for c in cards) + 0.16 * (len(cards) - 1))
-                else:
-                    col_nats.append(h)
-        max_nat = max(col_nats, default=h)
-        if has_figure:
-            row_h = min(h, max(4.30, max_nat + 0.30))
-        else:
-            row_h = min(h, max(2.90, max_nat + 0.38))
-        start_y = y + max(0.0, (h - row_h) * 0.44)
+        row_h = h
+        start_y = y
     else:
         row_h = (h - row_gap * (n_rows - 1)) / n_rows
         start_y = y
