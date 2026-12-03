@@ -1,6 +1,20 @@
 # GROMACS Lab Benchmark Inputs
 
-Run `./get_inputs.sh` from `02_gromacs_lab/` (or `02_gromacs_lab/inputs/`) to create `bench.tpr`:
+See [../../docs/DATASET_HOWTO.md](../../docs/DATASET_HOWTO.md) for the full offline/online dataset preparation and scaling guide.
 
-- **Default (`--mode local`):** Uses GROMACS's built-in `spc216.gro` and `oplsaa.ff` to build a ~100k-atom cubic water box (`10 nm × 10 nm × 10 nm`) compiled with [benchmark.mdp](benchmark.mdp) (`nsteps = 3000`, Verlet + PME). Works completely offline.
-- **Download (`--mode download`):** Downloads the official `water_GMX50_bare.tar.gz` benchmark (~96k–1.5M atoms) and compiles the `0096` (~96k atoms) system with `benchmark.mdp`.
+Run `./get_inputs.sh` from `02_gromacs_lab/inputs/` (or `./inputs/get_inputs.sh` from `02_gromacs_lab/`) to generate `bench.tpr`:
+
+```bash
+# Default offline ~98,319-atom SPC/E water box (200-step EM + grompp)
+./get_inputs.sh
+
+# Larger ~170k-atom box for 10,000 steps
+./get_inputs.sh --mode local --box-nm 12 --nsteps 10000
+
+# Official GROMACS water_GMX50 benchmark (requires internet on login01)
+./get_inputs.sh --mode download --nsteps 5000
+```
+
+- **Default (`--mode local`):** Uses GROMACS's shipped `spc216.gro` and `oplsaa.ff`, runs a 200-step `steep` minimization to prevent atomic overlaps, and compiles [benchmark.mdp](benchmark.mdp) atomically into `bench.tpr`.
+- **Download (`--mode download`):** Downloads `water_GMX50_bare.tar.gz` and compiles the `0096` (~96k-atom) system with `benchmark.mdp`.
+- Every Lab 2 benchmark and Slurm profiler script auto-calls `get_inputs.sh` if `bench.tpr` is not yet present.

@@ -57,44 +57,72 @@ This repository is pre-configured to leverage the cluster Spack installation (`/
 
 ---
 
-## Quickstart
+## Quickstart (Zero-Intervention Participant Workflow)
 
-1. **Clone the repository:**
+1. **Clone and run preflight verification + offline dataset prep:**
    ```bash
    git clone https://github.com/samcom12/iit-jammu-hpc-optimization.git
    cd iit-jammu-hpc-optimization
+
+   # Verifies Spack modules, profilers, Slurm partitions, and builds offline GROMACS bench.tpr
+   ./env/preflight_check.sh --prepare-inputs
    ```
 
-2. **Load Spack packages & profilers:**
+2. **Submit all benchmarks & profilers in one command (recommended):**
    ```bash
-   # Load CPU stack (OpenFOAM 2512, GROMACS 2026.1 CPU, OpenMPI 5.0.10, VTune, Advisor)
-   source env/setup_modules.sh
-
-   # Optional: build maximum-performance A100 GPU GROMACS (CUDA 13.2 + SM_80 + AVX_512)
+   # Preview first (dry run), then submit CPU + GPU benchmark & profiler Slurm jobs
+   ./env/submit_all_labs_slurm.sh --with-profilers --dry-run
+   ./env/submit_all_labs_slurm.sh --with-profilers
+   ```
+   Or load the stack interactively and run individual labs:
+   ```bash
+   source env/setup_modules.sh                  # CPU stack + VTune + Advisor
+   source env/setup_modules.sh --gpu --profilers # Custom A100 GROMACS + Nsight (rkgpu* nodes)
+   # Optional: rebuild A100 GPU GROMACS from source on login01:
    # ./env/build_gromacs_gpu.sh --jobs 24
-
-   # Or on a GPU node (auto-loads custom A100 GROMACS + Nsight Systems/Compute from cuda@13.3.0):
-   source env/setup_modules.sh --gpu --profilers
    ```
 
 3. **Run Lab 1 (OpenFOAM — 25 min):**
-   See [01_openfoam_lab/README.md](01_openfoam_lab/README.md):
+   See [01_openfoam_lab/README.md](01_openfoam_lab/README.md) & [docs/DATASET_HOWTO.md](docs/DATASET_HOWTO.md):
    ```bash
    cd 01_openfoam_lab
-   ./scripts/run_local.sh --ranks 16 --end-time 100
-   python3 scripts/parse_times.py runs/*/log.simpleFoam --csv runs/openfoam_summary.csv
+   ./scripts/run_local.sh --ranks 16 --end-time 100 --with-gamg
+   # Or Slurm (48 cores):
+   sbatch scripts/submit_slurm.sh
+   sbatch scripts/profile_openfoam_slurm.sh
    ```
 
 4. **Run Lab 2 (GROMACS — 25 min):**
-   See [02_gromacs_lab/README.md](02_gromacs_lab/README.md):
+   See [02_gromacs_lab/README.md](02_gromacs_lab/README.md) & [docs/DATASET_HOWTO.md](docs/DATASET_HOWTO.md):
    ```bash
    cd 02_gromacs_lab
    ./inputs/get_inputs.sh
    ./scripts/sweep_hybrid.sh --cores 16
-   python3 scripts/parse_mdlog.py runs/*/md.log --csv runs/gromacs_summary.csv
+   # Or Slurm CPU/GPU benchmarks & dedicated profilers:
+   sbatch scripts/submit_slurm_cpu.sh
+   sbatch scripts/profile_gromacs_cpu_slurm.sh
+   sbatch scripts/submit_slurm_gpu.sh
+   sbatch scripts/profile_gromacs_gpu_slurm.sh
    ```
 
-5. **Inspect Reference Logs & Run Parser Tests:**
+---
+
+## Complete Scripts, Slurm Batch & Dataset Reference
+
+| Component | Path | Purpose |
+| :--- | :--- | :--- |
+| **Preflight & Env Check** | [env/preflight_check.sh](env/preflight_check.sh) | Verifies Spack tools, Slurm partitions, `perf_event_paranoid`, & datasets |
+| **Submit Everything (Slurm)** | [env/submit_all_labs_slurm.sh](env/submit_all_labs_slurm.sh) | Builds `bench.tpr` once + submits Lab 1/2 benchmark & profiler jobs |
+| **OpenFOAM Benchmark (Slurm)** | [01_openfoam_lab/scripts/submit_slurm.sh](01_openfoam_lab/scripts/submit_slurm.sh) | Runs `simple`, `scotch` unpinned/pinned, 50% BW test, & `GAMG` + collated |
+| **OpenFOAM Profiler (Slurm)** | [01_openfoam_lab/scripts/profile_openfoam_slurm.sh](01_openfoam_lab/scripts/profile_openfoam_slurm.sh) | Runs Intel VTune (`hotspots`/`memory-access`) & Advisor Roofline (`LC_ALL=C`) |
+| **GROMACS CPU Sweep (Slurm)** | [02_gromacs_lab/scripts/submit_slurm_cpu.sh](02_gromacs_lab/scripts/submit_slurm_cpu.sh) | Runs 48c `MPI x OMP`, `-pin on -dlb yes`, and `-npme 1` comparison |
+| **GROMACS CPU Profiler (Slurm)** | [02_gromacs_lab/scripts/profile_gromacs_cpu_slurm.sh](02_gromacs_lab/scripts/profile_gromacs_cpu_slurm.sh) | Runs Wallcycle audit + Intel VTune + Advisor Roofline reports |
+| **GROMACS GPU Offload (Slurm)** | [02_gromacs_lab/scripts/submit_slurm_gpu.sh](02_gromacs_lab/scripts/submit_slurm_gpu.sh) | Compares CPU-only vs Partial GPU vs Full GPU-Resident (+ `nsys`) |
+| **GROMACS GPU Profiler (Slurm)** | [02_gromacs_lab/scripts/profile_gromacs_gpu_slurm.sh](02_gromacs_lab/scripts/profile_gromacs_gpu_slurm.sh) | Runs `nsys profile` + `nsys stats` comparison (+ optional `ncu`) |
+| **Datasets & Scaling How-To** | [docs/DATASET_HOWTO.md](docs/DATASET_HOWTO.md) | Offline & online dataset generation, EM minimization, & scaling sizes |
+| **A100 GPU Build How-To** | [docs/INSTALL_GROMACS_GPU.md](docs/INSTALL_GROMACS_GPU.md) | Seamless CUDA 13.2 + SM_80 + AVX_512 build guide (`gmx` & `gmx_mpi`) |
+
+5. **Inspect Reference Logs & Run Automated Tests:**
    ```bash
    python3 01_openfoam_lab/scripts/parse_times.py reference_results/openfoam/*.log
    python3 02_gromacs_lab/scripts/parse_mdlog.py reference_results/gromacs/*.log

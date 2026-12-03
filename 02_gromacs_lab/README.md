@@ -58,14 +58,27 @@ Inspect `ns/day` and the `R E A L   C Y C L E   A N D   T I M E   A C C O U N T 
 ### Exercise 2: Core Pinning (`-pin on`), Dynamic Load Balancing (`-dlb yes`) & `-npme`
 `sweep_hybrid.sh` also runs a tuned configuration with `-pin on -dlb yes` (and `-npme` when `ranks >= 4`). Compare `Force %`, `Wait/Comm %`, and `PME %` in the parsed output.
 
-### Exercise 3: GPU Offloading & Nsight Systems Timeline (On GPU Nodes)
-Submit or run interactively on a GPU node (`rkgpu` partition):
+### Exercise 3: GPU Offloading & Nsight Systems Timeline (On `gpu` Partition)
+Submit or run interactively on a GPU node (`--partition=gpu`, nodes `rkgpu*`):
 
 ```bash
-./scripts/run_gpu_offload.sh --ntmpi 1 --ntomp 8
+# Prepare offline 98,319-atom water box (auto-called if omitted)
+./inputs/get_inputs.sh
+
+# Benchmark CPU vs Partial GPU vs Full GPU-Resident (+ nsys timeline)
+sbatch scripts/submit_slurm_gpu.sh
+
+# Dedicated Nsight Systems profiler job (generates nsys_comparison.txt + .nsys-rep)
+sbatch scripts/profile_gromacs_gpu_slurm.sh
 ```
 
-To capture a timeline with NVIDIA Nsight Systems (`nsys` from `cuda@13.3.0`):
+Or run the dedicated CPU profiler Slurm job (VTune + Advisor Roofline + Wallcycle):
+```bash
+sbatch scripts/submit_slurm_cpu.sh
+sbatch scripts/profile_gromacs_cpu_slurm.sh
+```
+
+Or run locally inside an allocated GPU shell:
 ```bash
 ./scripts/run_gpu_offload.sh --ntmpi 1 --ntomp 8 --nsys
 ```

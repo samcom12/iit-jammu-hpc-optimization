@@ -55,6 +55,11 @@ fi
 WORK_DIR="$(mktemp -d "${SCRIPT_DIR}/.prep_XXXXXX")"
 trap 'rm -rf "$WORK_DIR"' EXIT
 
+OUT_DIR="$(dirname "$OUT_TPR")"
+mkdir -p "$OUT_DIR"
+TMP_TPR="${OUT_DIR}/.$(basename "$OUT_TPR").tmp.$$"
+trap 'rm -rf "$WORK_DIR" "$TMP_TPR"' EXIT
+
 MDP_FILE="${WORK_DIR}/benchmark.mdp"
 cp "${SCRIPT_DIR}/benchmark.mdp" "$MDP_FILE"
 sed -i -E "s/^nsteps[[:space:]]*=.*/nsteps                   = ${NSTEPS}/" "$MDP_FILE"
@@ -70,7 +75,7 @@ if [[ "$MODE" == "download" ]]; then
         echo "[ERROR] Could not locate 0096 water benchmark inside tarball." >&2
         exit 1
     fi
-    "$GMX_BIN" grompp -f "$MDP_FILE" -po "${WORK_DIR}/mdout.mdp" -c "${SUBDIR}/conf.gro" -p "${SUBDIR}/topol.top" -o "$OUT_TPR" -maxwarn 2
+    "$GMX_BIN" grompp -f "$MDP_FILE" -po "${WORK_DIR}/mdout.mdp" -c "${SUBDIR}/conf.gro" -p "${SUBDIR}/topol.top" -o "$TMP_TPR" -maxwarn 2
 elif [[ "$MODE" == "local" ]]; then
     echo "[INFO] Generating ${BOX_NM}x${BOX_NM}x${BOX_NM} nm SPC/E water box offline using ${GMX_BIN}..."
     "$GMX_BIN" solvate -cs spc216.gro -box "$BOX_NM" "$BOX_NM" "$BOX_NM" -o "${WORK_DIR}/water.gro" >/dev/null
@@ -101,11 +106,12 @@ EOF
     else
         "$GMX_BIN" mdrun -s "${WORK_DIR}/em.tpr" -ntmpi 1 -ntomp 4 -noconfout -c "${WORK_DIR}/em.gro" -o "${WORK_DIR}/em.trr" -e "${WORK_DIR}/em.edr" -g "${WORK_DIR}/em.log" >/dev/null 2>&1
     fi
-    "$GMX_BIN" grompp -f "$MDP_FILE" -po "${WORK_DIR}/mdout.mdp" -c "${WORK_DIR}/em.gro" -p "${WORK_DIR}/topol.top" -o "$OUT_TPR" -maxwarn 2
+    "$GMX_BIN" grompp -f "$MDP_FILE" -po "${WORK_DIR}/mdout.mdp" -c "${WORK_DIR}/em.gro" -p "${WORK_DIR}/topol.top" -o "$TMP_TPR" -maxwarn 2
 else
     echo "[ERROR] Invalid --mode '$MODE' (use 'local' or 'download')" >&2
     exit 1
 fi
 
+mv -f "$TMP_TPR" "$OUT_TPR"
 echo "[OK] Generated benchmark TPR: ${OUT_TPR}"
 ls -lh "$OUT_TPR"

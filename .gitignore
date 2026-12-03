@@ -23,6 +23,7 @@ slurm_*.err
 *.edr
 *.cpt
 *.tng
+step*.pdb
 mdout.mdp
 \#*\#
 

@@ -14,6 +14,7 @@ RUNS_DIR="${LAB_DIR}/runs"
 RANKS=16
 END_TIME=100
 PROFILER="none"
+WITH_GAMG=0
 DRY_RUN=0
 
 usage() {
@@ -24,6 +25,7 @@ Options:
   -n, --ranks N         MPI ranks for 100% subscription runs (default: 16; 50% run uses N/2)
   -e, --end-time T      Override controlDict endTime (default: 100)
   -p, --profiler TOOL   Optional profiler: none | vtune | advisor | perf (default: none)
+      --with-gamg       Also run 05_scotch_pinned_<N>c_gamg_collated (GAMG + collated I/O)
       --dry-run         Print planned commands without executing OpenFOAM
   -h, --help            Show this help message
 EOF
@@ -34,6 +36,7 @@ while [[ $# -gt 0 ]]; do
         -n|--ranks)    RANKS="$2"; shift 2 ;;
         -e|--end-time) END_TIME="$2"; shift 2 ;;
         -p|--profiler) PROFILER="$2"; shift 2 ;;
+        --with-gamg)   WITH_GAMG=1; shift ;;
         --dry-run)     DRY_RUN=1; shift ;;
         -h|--help)     usage; exit 0 ;;
         *)             echo "[ERROR] Unknown option: $1" >&2; usage; exit 1 ;;
@@ -127,6 +130,7 @@ run_case() {
     local method="$2"
     local nranks="$3"
     local pinned="$4"
+    local use_gamg="${5:-0}"
     local case_dir="${RUNS_DIR}/${label}"
     local mpi_flags
     mpi_flags="$(build_mpi_pin_flags "$nranks" "$pinned")"
@@ -136,14 +140,21 @@ run_case() {
         none) ;;
         vtune)
             if command -v vtune >/dev/null 2>&1; then
-                profile_prefix="vtune -collect hotspots -r ${case_dir}/vtune_hotspots --"
+                local vknob=""
+                local paranoid
+                paranoid=$(cat /proc/sys/kernel/perf_event_paranoid 2>/dev/null || echo 2)
+                if [[ "$paranoid" -gt 1 ]]; then
+                    vknob="-knob sampling-mode=sw"
+                fi
+                profile_prefix="vtune -collect hotspots ${vknob} -r ${case_dir}/vtune_hotspots --"
             else
                 echo "[WARN] vtune not found; running without profiler" >&2
             fi
             ;;
         advisor)
             if command -v advisor >/dev/null 2>&1; then
-                profile_prefix="advisor --collect=survey --project-dir=${case_dir}/advisor_roofline --"
+                export LC_ALL=C
+                profile_prefix="advisor --collect=roofline --project-dir=${case_dir}/advisor_roofline --"
             else
                 echo "[WARN] advisor not found; running without profiler" >&2
             fi
@@ -163,11 +174,11 @@ run_case() {
 
     echo ""
     echo "============================================================"
-    echo " Run: ${label} | method=${method} | ranks=${nranks} | mpi=${mpi_flags}"
+    echo " Run: ${label} | method=${method} | ranks=${nranks} | gamg=${use_gamg} | mpi=${mpi_flags}"
     echo "============================================================"
 
     if [[ "$DRY_RUN" -eq 1 ]]; then
-        echo "[DRY-RUN] prepare ${case_dir} from mesh_base"
+        echo "[DRY-RUN] prepare ${case_dir} from mesh_base (gamg=${use_gamg})"
         echo "[DRY-RUN] decomposePar (${method}, ${nranks} subdomains)"
         echo "[DRY-RUN] ${profile_prefix} mpirun -np ${nranks} ${mpi_flags} simpleFoam -parallel"
         return 0
@@ -177,6 +188,18 @@ run_case() {
     cp -r "${RUNS_DIR}/_mesh_base" "$case_dir"
     sed -i -E "s/^endTime[[:space:]]+[0-9.eE+-]+;/endTime         ${END_TIME};/" "${case_dir}/system/controlDict"
     sed -i -E "s/^writeInterval[[:space:]]+[0-9.eE+-]+;/writeInterval   ${END_TIME};/" "${case_dir}/system/controlDict"
+
+    if [[ "$use_gamg" -eq 1 ]]; then
+        cp "${CONFIGS_DIR}/fvSolution.gamg" "${case_dir}/system/fvSolution"
+        cat >> "${case_dir}/system/controlDict" <<'EOF'
+
+OptimisationSwitches
+{
+    fileHandler             collated;
+    maxThreadFileBufferSize 1e9;
+}
+EOF
+    fi
 
     prepare_decompose_dict "$method" "$nranks" "${case_dir}/system/decomposeParDict"
 
@@ -207,11 +230,14 @@ else
     (cd "${RUNS_DIR}/_mesh_base" && blockMesh > log.blockMesh 2>&1)
 fi
 
-# Exercises 1-3
-run_case "01_simple_unpinned"          "simple" "$RANKS"      0
-run_case "02_scotch_unpinned"          "scotch" "$RANKS"      0
-run_case "03_scotch_pinned_${RANKS}c"  "scotch" "$RANKS"      1
-run_case "04_scotch_pinned_${HALF_RANKS}c_50pct" "scotch" "$HALF_RANKS" 1
+# Exercises 1-3 (plus optional GAMG + collated I/O)
+run_case "01_simple_unpinned"          "simple" "$RANKS"      0 0
+run_case "02_scotch_unpinned"          "scotch" "$RANKS"      0 0
+run_case "03_scotch_pinned_${RANKS}c"  "scotch" "$RANKS"      1 0
+run_case "04_scotch_pinned_${HALF_RANKS}c_50pct" "scotch" "$HALF_RANKS" 1 0
+if [[ "$WITH_GAMG" -eq 1 ]]; then
+    run_case "05_scotch_pinned_${RANKS}c_gamg_collated" "scotch" "$RANKS" 1 1
+fi
 
 if [[ "$DRY_RUN" -eq 0 ]]; then
     echo ""

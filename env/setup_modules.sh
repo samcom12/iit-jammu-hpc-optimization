@@ -85,15 +85,24 @@ if [[ -f "${SPACK_ROOT}/share/spack/setup-env.sh" ]]; then
 
     if [[ "$USE_GPU" -eq 1 ]]; then
         _spack_try_load "$SPACK_MPI_GPU_SPEC" || _spack_try_load "openmpi@4.1.8+cuda" || true
-        if [[ -f "${GROMACS_GPU_PREFIX}/bin/GMXRC" ]]; then
+        _gmx_gpu_rc=""
+        for _cand in "$GROMACS_GPU_PREFIX" "/home/samirs/apps/gromacs-2026.1-gpu-a100" "/home/apps/gromacs-2026.1-gpu-a100"; do
+            if [[ -n "$_cand" && -r "${_cand}/bin/GMXRC" ]]; then
+                _gmx_gpu_rc="${_cand}/bin/GMXRC"
+                GROMACS_GPU_PREFIX="$_cand"
+                break
+            fi
+        done
+        if [[ -n "$_gmx_gpu_rc" ]]; then
             # Temporarily disable nounset because GMXRC references unset env vars
             set +u
-            # shellcheck disable=SC1091
-            source "${GROMACS_GPU_PREFIX}/bin/GMXRC"
+            # shellcheck disable=SC1090
+            source "$_gmx_gpu_rc"
             set -u
-            echo "[OK] Loaded custom GPU GROMACS from ${GROMACS_GPU_PREFIX}"
+            echo "[OK] Loaded custom A100 GPU GROMACS from ${GROMACS_GPU_PREFIX}"
         else
-            # Fallback to Spack GROMACS+CUDA if custom CUDA 13.2 build is not yet installed
+            echo "[WARN] Custom A100 GROMACS not found; falling back to Spack '${SPACK_GROMACS_GPU_SPEC}'." >&2
+            echo "[WARN] On rkgpu nodes with Driver CUDA 13.2, run './env/build_gromacs_gpu.sh' on login01 for SM_80 + AVX_512 + CUDA 13.2." >&2
             _spack_try_load "$SPACK_GROMACS_GPU_SPEC" || _spack_try_load "$SPACK_GROMACS_CPU_SPEC" || true
             _spack_try_load "$SPACK_MPI_GPU_SPEC" || _spack_try_load "openmpi@4.1.8+cuda" || true
         fi
